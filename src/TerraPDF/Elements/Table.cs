@@ -248,7 +248,7 @@ internal sealed class Table : Element
     internal override void Draw(DrawingContext ctx)
     {
         var colWidths  = GetColumnWidths(ctx.Width);
-        var rowHeights = GetRowHeights(colWidths, totalPagesHint: ctx.TotalPages);
+        var rowHeights = GetRowHeights(colWidths, ctx.DefaultTextStyle, ctx.TotalPages);
         var allRows    = Enumerable.Range(0, rowHeights.Length).ToList();
         DrawRows(ctx, colWidths, rowHeights, allRows);
     }

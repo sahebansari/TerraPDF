@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Chaining a horizontal and a vertical alignment decorator on one container
+  (`AlignRight().AlignMiddle()`, in either order) now applies both axes; before,
+  only the outermost one took effect (#9).
+- Tables drawn inside a page with a `DefaultTextStyle` now use the same row
+  heights they were measured with, so the content after a table no longer
+  overlaps it (#10).
+
 ---
 
 ## [2.4.0] - 2026-09-27
