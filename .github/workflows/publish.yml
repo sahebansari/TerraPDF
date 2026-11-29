@@ -4,9 +4,17 @@
 # The release tag MUST follow semantic versioning with a "v" prefix (e.g. v1.2.0)
 # and MUST match the <Version> in src/TerraPDF/TerraPDF.csproj.
 #
-# Required GitHub repository secret:
-#   NUGET_API_KEY  - your nuget.org API key
-#                    (Settings -> Secrets and variables -> Actions -> New repository secret)
+# Authentication: nuget.org Trusted Publishing (OIDC). No long-lived API key is stored.
+# One-time setup:
+#   1. nuget.org -> your account -> Trusted Publishing -> create a policy with
+#        Repository Owner : sahebansari
+#        Repository       : TerraPDF
+#        Workflow File    : publish.yml
+#        (Environment     : leave empty - this workflow does not use one)
+#      The policy must cover every package published here (TerraPDF, TerraPDF.Agents,
+#      TerraPDF.Mcp); for a brand-new package ID, the first push still needs an API key.
+#   2. GitHub repo -> Settings -> Secrets and variables -> Actions -> New secret
+#        NUGET_USER     - your nuget.org profile name (NOT your email address)
 #
 # How to release (full checklist):
 #   1. Bump <Version> in src/TerraPDF/TerraPDF.csproj        (e.g. 1.2.0)
@@ -24,8 +32,7 @@
 #   TerraPDF.Mcp     src/TerraPDF.Mcp/TerraPDF.Mcp.csproj       - MCP server (dotnet tool)
 # Every release packs all three. A package whose version was not bumped is
 # already on nuget.org and is skipped by --skip-duplicate, so bump TerraPDF.Agents
-# or TerraPDF.Mcp only when they change. NUGET_API_KEY must be allowed to push
-# all three package IDs (for example, glob pattern "TerraPDF*").
+# or TerraPDF.Mcp only when they change.
 
 name: Publish NuGet
 
@@ -37,6 +44,9 @@ jobs:
   publish:
     name: Pack & Push
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write      # lets NuGet/login exchange the GitHub OIDC token for a short-lived API key
 
     steps:
       - name: Checkout
@@ -119,18 +129,26 @@ jobs:
           name: nuget-packages-${{ github.ref_name }}
           path: ./artifacts/
 
+      # Exchanges this run's OIDC token for a temporary nuget.org API key (valid ~1 hour).
+      # Placed right before the push so the key is not issued during the build and tests.
+      - name: NuGet login (Trusted Publishing)
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       # --skip-duplicate turns an unchanged TerraPDF.Agents / TerraPDF.Mcp version
       # into a no-op instead of a failed release.
       - name: Push .nupkg to nuget.org
         run: |
           dotnet nuget push ./artifacts/*.nupkg \
-            --api-key ${{ secrets.NUGET_API_KEY }} \
+            --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} \
             --source https://api.nuget.org/v3/index.json \
             --skip-duplicate
 
       - name: Push .snupkg symbols to nuget.org
         run: |
           dotnet nuget push ./artifacts/*.snupkg \
-            --api-key ${{ secrets.NUGET_API_KEY }} \
+            --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} \
             --source https://api.nuget.org/v3/index.json \
             --skip-duplicate
