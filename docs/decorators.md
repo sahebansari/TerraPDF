@@ -259,7 +259,12 @@ container.AlignBottom()    // pushes child to the bottom edge
 
 ```csharp
 container.AlignCenter().AlignMiddle().Text("Centred both axes");
+container.AlignRight().AlignMiddle().Column(c => { /* ... */ });   // right edge, vertically centred
 ```
+
+A horizontal and a vertical alignment can be chained in either order and both
+apply. Before 2.4.1, only the outermost one took effect. If two chained
+alignments set the same axis, the outermost wins.
 
 ---
 
