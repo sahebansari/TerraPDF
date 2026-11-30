@@ -16,7 +16,7 @@
 
     <!-- NuGet package identity and discoverability -->
     <PackageId>TerraPDF</PackageId>
-    <Version>2.4.2</Version>
+    <Version>2.4.3</Version>
     <Authors>Saheb Ansari</Authors>
     <Copyright>Copyright © 2025-2026 TerraPDF Contributors</Copyright>
     <Title>TerraPDF - Free C# PDF Library for .NET</Title>
@@ -39,7 +39,7 @@
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <PackageProjectUrl>https://github.com/sahebansari/TerraPDF</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Version 2.4.2 is a maintenance release with no changes to the library's API or output. The package README now describes the TerraPDF.Mcp server, and TerraPDF.Mcp 1.0.3 is prepared for the official MCP Registry. Full changelog: https://github.com/sahebansari/TerraPDF/blob/master/CHANGELOG.md</PackageReleaseNotes>
+    <PackageReleaseNotes>Version 2.4.3 is a maintenance release with no changes to the library's API or output. It ships alongside TerraPDF.Mcp 1.0.4, which fixes the path of server.json inside the MCP server package. Full changelog: https://github.com/sahebansari/TerraPDF/blob/master/CHANGELOG.md</PackageReleaseNotes>
 
      <!-- ── Source Link / reproducible build ────────────────────────────── -->
     <RepositoryUrl>https://github.com/sahebansari/TerraPDF</RepositoryUrl>
@@ -51,8 +51,8 @@
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <PackageIcon>icon.png</PackageIcon>
-    <AssemblyVersion>2.4.2</AssemblyVersion>
-    <FileVersion>2.4.2</FileVersion>
+    <AssemblyVersion>2.4.3</AssemblyVersion>
+    <FileVersion>2.4.3</FileVersion>
   </PropertyGroup>
 
   <!-- Bundle the README into the NuGet package -->
