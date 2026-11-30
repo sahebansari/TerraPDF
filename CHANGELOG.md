@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [2.4.2] - 2026-11-30
+
+A maintenance release. The library's API and output are unchanged.
+
 ### Agent packages
 - **TerraPDF.Mcp 1.0.3**: adds the ownership marker the official MCP Registry
   requires to the package README, shortens the `server.json` description to the
@@ -834,7 +840,8 @@ happened to fall inside a spanned pair.
 - CI workflow (GitHub Actions): build, test, coverage.
 - Publish workflow (GitHub Actions): NuGet + symbols on release tag.
 
-[Unreleased]: https://github.com/sahebansari/TerraPDF/compare/v2.4.1...HEAD
+[Unreleased]: https://github.com/sahebansari/TerraPDF/compare/v2.4.2...HEAD
+[2.4.2]: https://github.com/sahebansari/TerraPDF/compare/v2.4.1...v2.4.2
 [2.4.1]: https://github.com/sahebansari/TerraPDF/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/sahebansari/TerraPDF/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/sahebansari/TerraPDF/compare/v2.2.0...v2.3.0
