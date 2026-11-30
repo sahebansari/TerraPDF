@@ -122,6 +122,14 @@ jobs:
               -o ./artifacts
           done
 
+      # NuGet.org shows no MCP configuration unless the entry path matches exactly.
+      - name: Verify server.json path inside the MCP package
+        run: |
+          if ! unzip -Z1 ./artifacts/TerraPDF.Mcp.*.nupkg | grep -qxF '.mcp/server.json'; then
+            echo "::error::TerraPDF.Mcp package has no entry named exactly .mcp/server.json."
+            exit 1
+          fi
+
       # Make the .nupkg and .snupkg downloadable from the Actions run page
       - name: Upload package artifacts
         uses: actions/upload-artifact@v4

@@ -15,7 +15,7 @@
     <PackageType>McpServer</PackageType>
 
     <PackageId>TerraPDF.Mcp</PackageId>
-    <Version>1.0.3</Version>
+    <Version>1.0.4</Version>
     <Authors>Saheb Ansari</Authors>
     <Title>TerraPDF MCP server</Title>
     <Description>
@@ -49,7 +49,8 @@
     <EmbeddedResource Include="..\..\skills\terrapdf\references\troubleshooting.md" LogicalName="skill/troubleshooting.md" Link="Skill\troubleshooting.md" />
 
     <None Include="README.md" Pack="true" PackagePath="\" />
-    <None Include=".mcp\server.json" Pack="true" PackagePath="\.mcp\" />
+    <!-- NuGet.org only finds the entry at exactly .mcp/server.json. "\.mcp\" packs it as .mcp//server.json on Linux. -->
+    <None Include=".mcp/server.json" Pack="true" PackagePath=".mcp/" />
     <None Include="..\TerraPDF\icon.png" Pack="true" PackagePath="\" Visible="false" />
   </ItemGroup>
 
