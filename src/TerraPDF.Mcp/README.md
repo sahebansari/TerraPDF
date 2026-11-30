@@ -1,5 +1,7 @@
 # TerraPDF.Mcp
 
+<!-- mcp-name: io.github.sahebansari/terrapdf -->
+
 A [Model Context Protocol](https://modelcontextprotocol.io) server for
 [TerraPDF](https://www.nuget.org/packages/TerraPDF). It gives any MCP client
 two capabilities:

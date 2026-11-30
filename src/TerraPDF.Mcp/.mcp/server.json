@@ -1,13 +1,13 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-  "description": "Create PDF files from a validated JSON document, and look up the verified TerraPDF C# API while writing code.",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Create PDF files from validated JSON and look up the TerraPDF C# API while writing code.",
   "name": "io.github.sahebansari/terrapdf",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "packages": [
     {
       "registryType": "nuget",
       "identifier": "TerraPDF.Mcp",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "transport": {
         "type": "stdio"
       },

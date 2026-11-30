@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Agent packages
+- **TerraPDF.Mcp 1.0.3**: adds the ownership marker the official MCP Registry
+  requires to the package README, shortens the `server.json` description to the
+  registry's 100-character limit, and moves to the `2025-12-11` schema. The
+  tools are unchanged.
+
 ---
 
 ## [2.4.1] - 2026-11-29
