@@ -160,10 +160,39 @@ Document.Create(container =>
 - **Agents that create PDFs at runtime**: `dotnet add package TerraPDF.Agents`
   provides `create_pdf` tools, taking a validated JSON document, for the
   Microsoft Agent Framework, Semantic Kernel, and `IChatClient`.
-- **Any MCP client** (Copilot, Cursor, Claude, LangChain): run
-  `dnx TerraPDF.Mcp --yes`.
+- **Any MCP client** (Copilot, Cursor, Claude, LangChain): use the
+  [MCP server](#mcp-server).
 
 See [AI Agents](https://github.com/sahebansari/TerraPDF/blob/master/docs/ai-agents.md) for setup.
+
+### MCP server
+
+[`TerraPDF.Mcp`](https://www.nuget.org/packages/TerraPDF.Mcp) is a
+[Model Context Protocol](https://modelcontextprotocol.io) server that runs
+locally over stdio.
+
+| Tool | Use it to |
+|---|---|
+| `create_pdf` | Produce a PDF file from a JSON document description. The document is validated first, and errors come back with JSON paths. |
+| `get_pdf_document_format` | Read the JSON document format and examples. |
+| `get_terrapdf_csharp_guide` | Look up the verified TerraPDF C# API, recipes, and troubleshooting while writing code. |
+
+With the .NET 10 SDK, no install is needed. Add this to Claude Desktop
+(`claude_desktop_config.json`) or Cursor (`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "terrapdf": { "command": "dnx", "args": ["TerraPDF.Mcp", "--yes"] }
+  }
+}
+```
+
+With the .NET 8 or 9 SDK, run `dotnet tool install -g TerraPDF.Mcp` and use
+`terrapdf-mcp` as the command. See the
+[MCP server guide](https://github.com/sahebansari/TerraPDF/blob/master/src/TerraPDF.Mcp/README.md)
+for VS Code, Claude Code, and LangChain setup, and for the output and asset
+directory settings.
 
 ---
 
