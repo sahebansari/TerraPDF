@@ -44,7 +44,7 @@ internal sealed class CustomFontVariant
     /// through the font's <c>hmtx</c> table. Codepoints missing from the font measure as
     /// <c>.notdef</c> (glyph 0)'s width.
     /// </summary>
-    internal double MeasureWidth(string text, double fontSize)
+    internal double MeasureWidth(ReadOnlySpan<char> text, double fontSize)
     {
         double total = 0;
 
@@ -56,7 +56,7 @@ internal sealed class CustomFontVariant
             for (int i = 0; i < text.Length; i++)
             {
                 int cp = NextScalar(text, ref i);
-                total += Font.GetAdvanceWidthInEm(Font.GetGlyphId(cp)) * fontSize / 1000.0;
+                total += GetScalarAdvance(cp, fontSize);
             }
             return total;
         }
@@ -69,19 +69,36 @@ internal sealed class CustomFontVariant
         return total;
     }
 
+    // Keep both sums in the same order as measuring the element and fragment
+    // independently. A sum of element widths can round differently.
+    internal double MeasureUnshapedElement(ReadOnlySpan<char> text, double fontSize, ref double fragmentWidth)
+    {
+        double elementWidth = 0;
+        for (int i = 0; i < text.Length; i++)
+        {
+            double advance = GetScalarAdvance(NextScalar(text, ref i), fontSize);
+            elementWidth += advance;
+            fragmentWidth += advance;
+        }
+        return elementWidth;
+    }
+
+    private double GetScalarAdvance(int codepoint, double fontSize) =>
+        Font.GetAdvanceWidthInEm(Font.GetGlyphId(codepoint)) * fontSize / 1000.0;
+
     /// <summary>
     /// True when <paramref name="text"/> needs Devanagari reordering or conjunct
     /// substitution (it holds ि U+093F or a virama U+094D); otherwise each Unicode
     /// scalar maps directly to one glyph.
     /// </summary>
-    internal static bool NeedsShaping(string text) => text.AsSpan().IndexOfAny('\u093F', '\u094D') >= 0;
+    internal static bool NeedsShaping(ReadOnlySpan<char> text) => text.IndexOfAny('\u093F', '\u094D') >= 0;
 
     /// <summary>
     /// Returns the Unicode scalar at <paramref name="i"/>, decoding a surrogate pair the same
     /// way as <see cref="DevanagariReordering.DecodeAndReorder"/> and leaving
     /// <paramref name="i"/> on its last UTF-16 unit.
     /// </summary>
-    internal static int NextScalar(string text, ref int i)
+    internal static int NextScalar(ReadOnlySpan<char> text, ref int i)
     {
         if (char.IsHighSurrogate(text[i]) && i + 1 < text.Length && char.IsLowSurrogate(text[i + 1]))
         {

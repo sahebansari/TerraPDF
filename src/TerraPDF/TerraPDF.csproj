@@ -31,7 +31,7 @@
       font embedding with automatic subsetting, vector graphics with rotated text
       labels, elliptical arcs and pie sectors, dashed strokes, linear and radial
       gradient fills, canvas links, bookmarks, and QR codes, positioned images with
-      five fit modes, and constant-alpha transparency, full Unicode support, and
+      five fit modes, constant-alpha transparency, Unicode font embedding, and
       cross-platform .NET 8, 9, and 10 support.
     </Description>
     <PackageTags>pdf;pdf-generation;pdf-library;pdf-document-generator;pdf-reporting;dotnet-pdf;create-pdf;generate-pdf;pdf-writer;pdf-creator;free;open-source;mit;document;reporting;report;fluent-api;invoice;invoice-generator;receipt;statement;table;image;barcode;qrcode;qr-code;code128;encryption;aes-256;no-dependency;zero-dependency;cross-platform;windows;linux;macos;docker;aspnetcore;dotnet;csharp;custom-fonts;truetype;font-embedding;font-subsetting;unicode;vector-graphics;transparency;canvas;image-fit;arc;pie-chart;gradient;dashed-lines;text-rotation;net8;net9;net10</PackageTags>
@@ -55,9 +55,10 @@
     <FileVersion>2.4.3</FileVersion>
   </PropertyGroup>
 
-  <!-- Bundle the README into the NuGet package -->
+  <!-- Bundle the README and third-party notices into the NuGet package -->
   <ItemGroup>
     <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="\" />
   </ItemGroup>
 
   <!-- Source Link — maps PDB paths back to GitHub source for debugger step-in -->

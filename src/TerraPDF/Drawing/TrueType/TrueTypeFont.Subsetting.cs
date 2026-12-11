@@ -253,11 +253,13 @@ internal sealed partial class TrueTypeFont
         if (headIndex >= 0)
             BinaryPrimitives.WriteUInt32BigEndian(result.AsSpan((int)newOffsets[headIndex] + 8, 4), 0);
 
+        uint tableChecksumSum = 0;
         for (int i = 0; i < numTables; i++)
         {
             uint checksum = ComputeChecksum(result, (int)newOffsets[i], paddedLengths[i]);
+            tableChecksumSum += checksum;
             int recPos = 12 + i * 16;
-            Encoding.ASCII.GetBytes(orderedTags[i]).CopyTo(result, recPos);
+            Encoding.ASCII.GetBytes(orderedTags[i], result.AsSpan(recPos, 4));
             BinaryPrimitives.WriteUInt32BigEndian(result.AsSpan(recPos + 4, 4), checksum);
             BinaryPrimitives.WriteUInt32BigEndian(result.AsSpan(recPos + 8, 4), newOffsets[i]);
             BinaryPrimitives.WriteUInt32BigEndian(result.AsSpan(recPos + 12, 4), (uint)bodies[i].Length);
@@ -265,7 +267,9 @@ internal sealed partial class TrueTypeFont
 
         if (headIndex >= 0)
         {
-            uint fileChecksum = ComputeChecksum(result, 0, (uint)result.Length);
+            // All table bodies are word-aligned. Only the header and directory
+            // remain to be summed after computing the individual checksums.
+            uint fileChecksum = tableChecksumSum + ComputeChecksum(result, 0, (uint)directorySize);
             uint adjustment = 0xB1B0AFBAu - fileChecksum;
             BinaryPrimitives.WriteUInt32BigEndian(result.AsSpan((int)newOffsets[headIndex] + 8, 4), adjustment);
         }
