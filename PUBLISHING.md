@@ -116,12 +116,10 @@ dotnet nuget remove source local-terra
 |----------------|-------------|
 | `README.md` | Displayed on the nuget.org package page |
 | `TerraPDF.nuspec` | Generated package manifest |
-| `lib/net8.0/TerraPDF.dll` | Library assembly for .NET 8 |
-| `lib/net8.0/TerraPDF.xml` | IntelliSense XML doc comments |
-| `lib/net9.0/TerraPDF.dll` | Library assembly for .NET 9 |
-| `lib/net9.0/TerraPDF.xml` | IntelliSense XML doc comments |
 | `lib/net10.0/TerraPDF.dll` | Library assembly for .NET 10 |
 | `lib/net10.0/TerraPDF.xml` | IntelliSense XML doc comments |
+| `lib/net11.0/TerraPDF.dll` | Library assembly for .NET 11 |
+| `lib/net11.0/TerraPDF.xml` | IntelliSense XML doc comments |
 
 The `.snupkg` symbol package contains PDBs with Source Link data pointing to
 the exact commit on GitHub, enabling debugger step-in for consumers.

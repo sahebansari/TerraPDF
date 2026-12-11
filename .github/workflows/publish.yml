@@ -58,9 +58,8 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |
-            8.x
-            9.x
             10.x
+            11.x
 
       - name: Restore
         run: dotnet restore
@@ -68,13 +67,11 @@ jobs:
       - name: Build (Release)
         run: dotnet build --no-restore -c Release
 
-      # See ci.yml: xunit.v3 projects are self-executing Microsoft.Testing.Platform
-      # hosts and `dotnet test` cannot drive them on the .NET 10 SDK, so the test
-      # binaries are run directly. This gates the NuGet push, so it must fail loudly.
+      # Run the xUnit v3 test binaries directly on every supported framework.
       - name: Test
         run: |
           for suite in TerraPDF.Tests TerraPDF.Agents.Tests; do
-            for tfm in net8.0 net9.0 net10.0; do
+            for tfm in net10.0 net11.0; do
               ./tests/$suite/bin/Release/$tfm/$suite
             done
           done

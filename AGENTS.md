@@ -6,7 +6,7 @@ that *uses* TerraPDF, load the skill in [skills/terrapdf/](skills/terrapdf/SKILL
 ## What this repository is
 
 TerraPDF is a zero-dependency, pure C# PDF 1.7 generator (NuGet `TerraPDF`)
-targeting .NET 8, 9, and 10. It also ships AI-agent tooling on top of it.
+targeting .NET 10 and .NET 11. It also ships AI-agent tooling on top of it.
 
 | Path | Contents |
 |---|---|
@@ -27,15 +27,14 @@ targeting .NET 8, 9, and 10. It also ships AI-agent tooling on top of it.
 dotnet build -c Release
 ```
 
-`dotnet test` cannot drive the xUnit v3 projects on the .NET 10 SDK: it
-reports "Zero tests ran". Run the test executables directly after building:
+Run the xUnit v3 test executables directly after building:
 
 ```sh
-./tests/TerraPDF.Tests/bin/Release/net10.0/TerraPDF.Tests
-./tests/TerraPDF.Agents.Tests/bin/Release/net10.0/TerraPDF.Agents.Tests
+./tests/TerraPDF.Tests/bin/Release/net11.0/TerraPDF.Tests
+./tests/TerraPDF.Agents.Tests/bin/Release/net11.0/TerraPDF.Agents.Tests
 ```
 
-(On Windows, add `.exe`.) CI runs every target framework: net8.0, net9.0, and net10.0.
+(On Windows, add `.exe`.) CI runs both target frameworks, `net10.0` and `net11.0`.
 
 ## Rules
 

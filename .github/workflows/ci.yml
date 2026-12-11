@@ -27,9 +27,8 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |
-            8.x
-            9.x
             10.x
+            11.x
 
       - name: Restore
         run: dotnet restore
@@ -37,19 +36,15 @@ jobs:
       - name: Build (Release)
         run: dotnet build --no-restore -c Release
 
-      # xunit.v3 test projects are self-executing Microsoft.Testing.Platform hosts.
-      # `dotnet test` cannot drive them on the .NET 10 SDK: its "--server dotnettestcli"
-      # handshake is incompatible with the MTP version xunit.v3 ships, and the run
-      # reports "Zero tests ran". Invoking each framework's binary directly is the
-      # supported MTP path and reports TRX + Cobertura natively.
+      # Run the xUnit v3 test binaries directly for TRX and Cobertura reports.
       - name: Test
         run: |
           for suite in TerraPDF.Tests TerraPDF.Agents.Tests; do
-            for tfm in net8.0 net9.0 net10.0; do
+            for tfm in net10.0 net11.0; do
               echo "::group::$suite $tfm"
               ./tests/$suite/bin/Release/$tfm/$suite \
                 --report-trx --report-trx-filename "test-results-$suite-$tfm.trx" \
-                --coverage --coverage-output "coverage-$suite-$tfm.cobertura.xml" \
+                --coverage --coverage-output-format cobertura --coverage-output "coverage-$suite-$tfm.cobertura.xml" \
                 --results-directory TestResults
               echo "::endgroup::"
             done

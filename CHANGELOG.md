@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- TerraPDF, TerraPDF.Agents, and TerraPDF.Mcp now include `net11.0` builds.
+  CI and releases build and test `net10.0` and `net11.0`.
+
+### Breaking changes
+- The packages now require .NET 10 or later. The previous package releases
+  continue to provide .NET 8 and .NET 9 assets.
+
 ---
 
 ## [2.4.3] - 2026-11-30

@@ -6,7 +6,7 @@
 
 [![NuGet](https://img.shields.io/nuget/v/TerraPDF.svg)](https://www.nuget.org/packages/TerraPDF)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/TerraPDF.svg)](https://www.nuget.org/packages/TerraPDF)
-[![.NET 8, 9 and 10](https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010-512BD4)](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)
+[![.NET 10 and 11](https://img.shields.io/badge/.NET-10%20%7C%2011-512BD4)](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/sahebansari/TerraPDF/blob/master/LICENSE)
 
 [Website](https://terrapdf.com/) | [Documentation](https://github.com/sahebansari/TerraPDF/tree/master/docs) | [Samples](https://github.com/sahebansari/TerraPDF/tree/master/samples)
@@ -18,7 +18,7 @@ Devanagari-aware rendering (conjunct ligatures, reph, and below-base 'ra' forms,
 shaping engine) and automatic glyph subsetting, so only the glyphs a document actually uses are
 embedded. See [Custom Fonts](https://github.com/sahebansari/TerraPDF/blob/master/docs/custom-fonts.md).
 >
-> Also: Code128 barcodes and QR codes (ISO/IEC 18004, versions 1-40, all four error correction levels) via `container.Barcode(...)` and `container.QrCode(...)` — rendered as vector-filled rectangles, no raster image pipeline, placeable anywhere a `Column`, `Row`, or `Table` cell can go. The vector canvas (`container.Canvas(...)`) supports positioned and clipped images, rotated text, arcs and pie sectors, dashed strokes on every shape and path, linear and radial gradient fills, clickable links and bookmarks, QR codes, and constant-alpha transparency. TerraPDF also multi-targets **.NET 10 (LTS)** alongside .NET 8 and 9.
+> Also: Code128 barcodes and QR codes (ISO/IEC 18004, versions 1-40, all four error correction levels) via `container.Barcode(...)` and `container.QrCode(...)` — rendered as vector-filled rectangles, no raster image pipeline, placeable anywhere a `Column`, `Row`, or `Table` cell can go. The vector canvas (`container.Canvas(...)`) supports positioned and clipped images, rotated text, arcs and pie sectors, dashed strokes on every shape and path, linear and radial gradient fills, clickable links and bookmarks, QR codes, and constant-alpha transparency. TerraPDF targets **.NET 10 and .NET 11**.
 
 TerraPDF is a lightweight, zero-dependency, pure C# PDF 1.7 writer for programmatic document generation.
 Its fluent API covers the full document-authoring lifecycle: page layout, rich text, tables, images,
@@ -28,7 +28,7 @@ runtime packages.
 ## At a glance
 
 - **Package:** [`TerraPDF`](https://www.nuget.org/packages/TerraPDF)
-- **Targets:** .NET 8, .NET 9, and .NET 10
+- **Targets:** .NET 10 and .NET 11
 - **License:** MIT, including commercial use
 - **Runtime:** 100% managed C# with zero runtime dependencies
 - **Output:** PDF 1.7 documents generated directly from code
@@ -40,7 +40,7 @@ runtime packages.
 - **Truly free** — MIT licensed, free for commercial use. No royalties, no watermarks, no page limits, no "community edition" restrictions, no revenue caps.
 - **Pure C#, zero dependencies** — no native binaries (no `libgdiplus`, no Chromium, no wkhtmltopdf), no third-party NuGet packages. The entire PDF writer is managed code.
 - **Cross-platform** — runs anywhere .NET runs: Windows, Linux, macOS, Docker containers, Azure Functions, AWS Lambda, ASP.NET Core web apps, console apps, and background services.
-- **Modern .NET** — targets .NET 8 (LTS), .NET 9, and .NET 10 (LTS).
+- **Modern .NET** — targets .NET 10 and .NET 11.
 - **Code-first, not HTML-to-PDF** — documents are composed from typed C# layout primitives (`Column`, `Row`, `Table`), so output is deterministic and fast — no browser engine to install or babysit.
 - **High throughput, low memory** — in a 2-CPU / 1 GB container, one-page invoices render at about 10,000 pages per second and a 19-page report at about 25,000. Layout results are reused within each render, and images are converted once per process. See [Benchmarks](https://github.com/sahebansari/TerraPDF/blob/master/docs/benchmarks.md).
 - **Batteries included** — text styling, tables, images, hyperlinks, bookmarks, table of contents, headers/footers, page numbers, vector graphics, Code128 barcodes, QR codes, custom embedded fonts, and AES-256 encryption.
@@ -57,7 +57,7 @@ runtime packages.
 ## Features
 
 - No native dependencies, no third-party packages
-- Targets **.NET 8**, **.NET 9** and **.NET 10**
+- Targets **.NET 10 and .NET 11**
 - Text styling — bold, italic, bold-italic, strikethrough, underline, font size, colour
 - Three built-in font families — Helvetica, Times, Courier — via `FontFamily()`, no embedding needed
 - Configurable line-height multiplier per text block
@@ -177,7 +177,7 @@ locally over stdio.
 | `get_pdf_document_format` | Read the JSON document format and examples. |
 | `get_terrapdf_csharp_guide` | Look up the verified TerraPDF C# API, recipes, and troubleshooting while writing code. |
 
-With the .NET 10 SDK, no install is needed. Add this to Claude Desktop
+With the .NET 10 SDK or later, no install is needed. Add this to Claude Desktop
 (`claude_desktop_config.json`) or Cursor (`.cursor/mcp.json`):
 
 ```json
@@ -188,7 +188,7 @@ With the .NET 10 SDK, no install is needed. Add this to Claude Desktop
 }
 ```
 
-With the .NET 8 or 9 SDK, run `dotnet tool install -g TerraPDF.Mcp` and use
+To install the tool globally, run `dotnet tool install -g TerraPDF.Mcp` and use
 `terrapdf-mcp` as the command. See the
 [MCP server guide](https://github.com/sahebansari/TerraPDF/blob/master/src/TerraPDF.Mcp/README.md)
 for VS Code, Claude Code, and LangChain setup, and for the output and asset
@@ -234,7 +234,7 @@ iText (iTextSharp) is AGPL-licensed, which requires a commercial license for mos
 No. TerraPDF is a code-first PDF generator: you compose documents from C# layout primitives (`Column`, `Row`, `Table`, `Text`, `Image`). That means no headless browser, deterministic output, and much faster rendering — but if your source content is HTML, an HTML-to-PDF converter is a better fit.
 
 **Does it run on Linux, macOS, and in Docker?**
-Yes. TerraPDF is 100% managed C# with no native binaries, so it runs on any platform supported by .NET 8/9/10 — including Alpine-based Docker images, Azure Functions, and AWS Lambda — with nothing extra to install.
+Yes. TerraPDF is 100% managed C# with no native binaries, so it runs on platforms that provide a .NET 10 or .NET 11 runtime.
 
 **Can it create password-protected PDFs?**
 Yes. Documents can be encrypted with AES-256 (default) or AES-128, with user/owner passwords and fine-grained permission flags (printing, copying, editing, etc.).
@@ -247,14 +247,13 @@ Yes. Documents can be encrypted with AES-256 (default) or AES-128, with user/own
 git clone https://github.com/sahebansari/TerraPDF.git
 cd TerraPDF
 dotnet build -c Release
-./tests/TerraPDF.Tests/bin/Release/net10.0/TerraPDF.Tests
-./tests/TerraPDF.Agents.Tests/bin/Release/net10.0/TerraPDF.Agents.Tests
+./tests/TerraPDF.Tests/bin/Release/net11.0/TerraPDF.Tests
+./tests/TerraPDF.Agents.Tests/bin/Release/net11.0/TerraPDF.Agents.Tests
 ```
 
-Requires the **.NET 10 SDK** (builds all targets), plus the .NET 8 and .NET 9
-runtimes to execute the full multi-framework test suite. The tests are xUnit v3
-executables: run them directly (add `.exe` on Windows, and swap `net10.0` for
-`net8.0` or `net9.0`), because `dotnet test` cannot drive them on the .NET 10 SDK.
+Use the **.NET 11 SDK** to build all targets. Install the .NET 10 runtime
+as well to run both targets. Run each xUnit v3 executable directly,
+substituting the corresponding target framework in the path. On Windows, add `.exe`.
 
 ---
 

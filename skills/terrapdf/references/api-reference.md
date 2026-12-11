@@ -12,7 +12,7 @@ older TerraPDF, they do not compile: upgrade the package or avoid them.
 dotnet add package TerraPDF --version 2.4.3
 ```
 
-Targets `net8.0`, `net9.0`, and `net10.0`. Zero dependencies, no native
+Targets `net10.0` and `net11.0`. Zero dependencies, no native
 binaries, MIT licensed.
 
 ```csharp

@@ -5,7 +5,7 @@ description: Write C#/.NET code that generates PDF documents with the TerraPDF l
 
 # TerraPDF
 
-TerraPDF is a zero-dependency, pure C# PDF 1.7 generator for .NET 8, 9, and 10
+TerraPDF is a zero-dependency, pure C# PDF 1.7 generator for .NET 10 and .NET 11
 (MIT). Documents are composed with a fluent layout API, not HTML.
 
 ## Workflow

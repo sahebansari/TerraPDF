@@ -25,7 +25,7 @@ internal static class ProductCatalogCover
                         string Badge, string BadgeColor, decimal Price, string Unit)[]
         {
             ("PDF-100", "TerraPDF Core",
-                "Zero-dependency PDF generation for .NET 8 and .NET 9. " +
+                "Zero-dependency PDF generation for .NET 10 and .NET 11. " +
                 "Text, tables, images, and fluent layout API included.",
                 "STABLE", teal, 199.00m, "one-time"),
 
@@ -170,7 +170,7 @@ internal static class ProductCatalogCover
                             }
 
                             Kpi("Zero",    "native dependencies");
-                            Kpi(".NET 8+", "multi-target");
+                            Kpi(".NET 10+", "multi-target");
                             Kpi("22+",     "products & add-ons");
                             Kpi("10M+",    "pages generated daily");
                         });

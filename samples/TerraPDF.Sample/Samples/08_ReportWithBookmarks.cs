@@ -99,7 +99,7 @@ internal static class ReportWithBookmarks
                         .PaddingTop(24).Text("Installation").Bold().FontSize(18).FontColor(brand);
                     col.Item().PaddingTop(10).Text(
                         "Install TerraPDF via NuGet: dotnet add package TerraPDF. " +
-                        "The library targets .NET 8.0 and .NET 9.0, with no external dependencies. " +
+                        "The library targets .NET 10 and .NET 11, with no external dependencies. " +
                         "All PDF generation is done using pure managed code, ensuring compatibility " +
                         "across all platforms supported by .NET.")
                         .Justify().FontColor(muted);

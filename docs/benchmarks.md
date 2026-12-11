@@ -47,13 +47,7 @@ dotnet run -c Release --project benchmarks/TerraPDF.Benchmarks -- --filter '*' -
 dotnet run -c Release --project benchmarks/TerraPDF.Benchmarks -- --list flat
 ```
 
-To compare runtimes, first change `<TargetFramework>` to
-`<TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>` in the benchmark
-project, then:
-
-```sh
-dotnet run -c Release --project benchmarks/TerraPDF.Benchmarks -f net10.0 -- --filter '*' --runtimes net8.0 net10.0
-```
+The current BenchmarkDotNet version runs these benchmarks on .NET 10.
 
 ## Reading the results
 
