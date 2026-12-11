@@ -45,7 +45,7 @@ internal static class DevanagariReordering
     /// cluster. Text with neither ि nor a reph pattern (the common case,
     /// including all non-Devanagari text) is decoded but not otherwise altered.
     /// </summary>
-    internal static List<int> DecodeAndReorder(string text)
+    internal static List<int> DecodeAndReorder(ReadOnlySpan<char> text)
     {
         var codepoints = new List<int>(text.Length);
         int i = 0;

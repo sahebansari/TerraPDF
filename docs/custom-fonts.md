@@ -77,6 +77,17 @@ Characters the font has no glyph for render as the font's `.notdef` glyph
 (usually a blank box) rather than throwing — the same graceful-fallback
 behaviour as the standard fonts substituting `?` for unmappable characters.
 
+## Wrapping in narrow columns
+
+When a word is wider than its line, TerraPDF wraps between Unicode text
+elements within each styled span. This keeps surrogate pairs and combining
+marks attached to their bases. For Devanagari and Telugu, wrapping also keeps
+consonant–virama sequences together across extending marks and zero-width
+joiners. A single text element wider than the line is placed
+intact on its own line and may overflow the column. Telugu glyphs still use
+direct codepoint-to-glyph mapping, which can render conjuncts and vowel signs
+incorrectly.
+
 ---
 
 ## Known limitations

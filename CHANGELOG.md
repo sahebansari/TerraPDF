@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Oversized words wrap between Unicode text elements, keeping combining marks
+  and Devanagari and Telugu conjuncts together. A text element wider than the
+  line is kept intact and can overflow.
+
+### Performance
+
+- Reduced the time and memory needed to wrap oversized ASCII and Telugu words.
+
 ---
 
 ## [2.4.3] - 2026-11-30
