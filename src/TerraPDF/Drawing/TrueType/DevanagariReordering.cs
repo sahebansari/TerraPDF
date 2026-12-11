@@ -47,66 +47,38 @@ internal static class DevanagariReordering
     /// </summary>
     internal static List<int> DecodeAndReorder(ReadOnlySpan<char> text)
     {
-        var codepoints = new List<int>(text.Length);
+        var output = new List<int>(text.Length);
         int i = 0;
         while (i < text.Length)
         {
-            if (char.IsHighSurrogate(text[i]) && i + 1 < text.Length && char.IsLowSurrogate(text[i + 1]))
+            if (!IsConsonant(text[i]))
             {
-                codepoints.Add(char.ConvertToUtf32(text[i], text[i + 1]));
+                output.Add(CustomFontVariant.NextScalar(text, ref i));
+                i++;
+                continue;
+            }
+
+            // All consonants and marks in this rule are single UTF-16 code units.
+            int start = i++;
+            while (i + 1 < text.Length && text[i] == Virama && IsConsonant(text[i + 1]))
                 i += 2;
-            }
-            else
-            {
-                codepoints.Add(text[i]);
-                i += 1;
-            }
-        }
+            int end = i;
 
-        bool hasVowelSignI = codepoints.Contains(VowelSignI);
-        bool hasVirama     = codepoints.Contains(Virama);
-        if (!hasVowelSignI && !hasVirama)
-            return codepoints;
-
-        var output = new List<int>(codepoints.Count);
-        int n = codepoints.Count;
-        i = 0;
-        while (i < n)
-        {
-            int c = codepoints[i];
-            if (IsConsonant(c))
+            if (i < text.Length && text[i] == VowelSignI)
             {
-                var chain = new List<int> { c };
+                output.Add(VowelSignI);
                 i++;
-                while (i + 1 < n && codepoints[i] == Virama && IsConsonant(codepoints[i + 1]))
-                {
-                    chain.Add(codepoints[i]);
-                    chain.Add(codepoints[i + 1]);
-                    i += 2;
-                }
-
-                // Reph: chain opens with र + halant + at least one more consonant
-                // -> र् doesn't conjunct leftward here; move it to the cluster's end.
-                if (chain.Count >= 3 && chain[0] == Ra && chain[1] == Virama)
-                {
-                    chain.RemoveRange(0, 2);
-                    chain.Add(Ra);
-                    chain.Add(Virama);
-                }
-
-                int clusterStart = output.Count;
-                output.AddRange(chain);
-
-                if (i < n && codepoints[i] == VowelSignI)
-                {
-                    output.Insert(clusterStart, codepoints[i]);
-                    i++;
-                }
             }
-            else
+
+            bool hasReph = text[start] == Ra && end - start >= 3;
+            if (hasReph)
+                start += 2;
+            for (int j = start; j < end; j++)
+                output.Add(text[j]);
+            if (hasReph)
             {
-                output.Add(c);
-                i++;
+                output.Add(Ra);
+                output.Add(Virama);
             }
         }
         return output;
