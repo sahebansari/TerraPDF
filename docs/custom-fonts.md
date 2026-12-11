@@ -81,6 +81,8 @@ behaviour as the standard fonts substituting `?` for unmappable characters.
 
 The [Hindi verification](../tools/pdf-compare/languages/hindi.md) includes a
 selectable PDF, a HarfBuzz comparison and extraction results for each input.
+The [EU language verification](../tools/pdf-compare/languages/eu.md) compares
+embedded Lato with built-in Helvetica across all 24 official EU languages.
 
 When a word is wider than its line, TerraPDF wraps between Unicode text
 elements within each styled span. This keeps surrogate pairs and combining

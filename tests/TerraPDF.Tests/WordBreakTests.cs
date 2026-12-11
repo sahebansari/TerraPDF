@@ -161,6 +161,16 @@ public sealed class WordBreakTests
             CellTextOperators(DevanagariFont, "क्षक्षक्ष", width));
     }
 
+    [Theory]
+    [InlineData("e\u0301", 8)]
+    [InlineData("s\u0326", 8)]
+    [InlineData("\u03B9\u0308\u0301", 6)]
+    public void NarrowCellKeepsDecomposedAccentWithItsBase(string text, double width)
+    {
+        string unsplit = Assert.Single(CellTextOperators(LatinFont, text, 400));
+        Assert.Equal(unsplit, Assert.Single(CellTextOperators(LatinFont, text, width)));
+    }
+
     [Fact]
     public void PreservesCombiningMarksAndSupplementaryScalars()
     {
