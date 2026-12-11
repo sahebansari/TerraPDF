@@ -79,6 +79,9 @@ behaviour as the standard fonts substituting `?` for unmappable characters.
 
 ## Wrapping in narrow columns
 
+The [Hindi verification](../tools/pdf-compare/languages/hindi.md) includes a
+selectable PDF, a HarfBuzz comparison and extraction results for each input.
+
 When a word is wider than its line, TerraPDF wraps between Unicode text
 elements within each styled span. This keeps surrogate pairs and combining
 marks attached to their bases. For Devanagari and Telugu, wrapping also keeps

@@ -144,6 +144,13 @@ public sealed class WordBreakTests
     }
 
     [Fact]
+    public void NarrowCellKeepsHindiConjunctWithItsPrebaseVowel()
+    {
+        string cluster = Assert.Single(CellTextOperators(DevanagariFont, "क्षि", 400));
+        Assert.Equal([cluster, cluster], CellTextOperators(DevanagariFont, "क्षिक्षि", 20));
+    }
+
+    [Fact]
     public void DevanagariWrapsAtTheAdvanceOfTheShapedConjunct()
     {
         // Three shaped conjuncts are too wide. Two fit together at this width
