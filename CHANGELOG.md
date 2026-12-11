@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Reduced the time and memory needed to wrap oversized ASCII and Telugu words.
 - Reduced temporary allocations when reordering Devanagari consonant clusters.
+- Reused table checksums when embedding a TrueType font subset.
 
 ---
 
