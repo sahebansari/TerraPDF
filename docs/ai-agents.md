@@ -151,7 +151,7 @@ PDF bytes, which is useful for template-driven documents.
 ## 3. `TerraPDF.Mcp`, for MCP clients
 
 ```sh
-dnx TerraPDF.Mcp --yes                 # .NET 10 SDK, no install
+dnx TerraPDF.Mcp --yes                 # .NET 10 SDK or later, no install
 dotnet tool install -g TerraPDF.Mcp    # or install terrapdf-mcp globally
 ```
 

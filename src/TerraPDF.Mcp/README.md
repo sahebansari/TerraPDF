@@ -14,7 +14,7 @@ two capabilities:
 
 ## Run
 
-Requires the .NET 8 SDK or later. With the .NET 10 SDK, no install is needed:
+Use the .NET 10 SDK or later to run the tool on demand:
 
 ```sh
 dnx TerraPDF.Mcp --yes

@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <!-- Run the test suite once per supported runtime -->
-    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <!-- xUnit.net v3 test projects are self-executing Microsoft.Testing.Platform hosts -->
     <OutputType>Exe</OutputType>
     <UseAppHost>true</UseAppHost>
@@ -11,10 +11,8 @@
       console runner. Load-bearing for the command line the CI workflows use: the
       console runner does not understand the MTP report-trx or coverage options.
 
-      Note that `dotnet test` still cannot drive this project on the .NET 10 SDK:
-      its "server dotnettestcli" handshake fails against the MTP version xunit.v3
-      ships, reporting "Zero tests ran", so CI runs the test binaries directly.
-      Locally: dotnet build, then run bin/Debug/<tfm>/TerraPDF.Tests in the test project.
+      CI runs the test binaries directly. Locally, run dotnet build, then
+      run bin/Debug/<tfm>/TerraPDF.Tests from the test project.
     -->
     <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
     <IsPackable>false</IsPackable>

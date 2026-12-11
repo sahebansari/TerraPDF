@@ -1,8 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Support .NET 8 (LTS), .NET 9 (STS) and .NET 10 (current LTS) -->
-    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
 
     <!-- Quality gates -->
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -32,9 +31,9 @@
       labels, elliptical arcs and pie sectors, dashed strokes, linear and radial
       gradient fills, canvas links, bookmarks, and QR codes, positioned images with
       five fit modes, and constant-alpha transparency, full Unicode support, and
-      cross-platform .NET 8, 9, and 10 support.
+      cross-platform .NET 10 and .NET 11 support.
     </Description>
-    <PackageTags>pdf;pdf-generation;pdf-library;pdf-document-generator;pdf-reporting;dotnet-pdf;create-pdf;generate-pdf;pdf-writer;pdf-creator;free;open-source;mit;document;reporting;report;fluent-api;invoice;invoice-generator;receipt;statement;table;image;barcode;qrcode;qr-code;code128;encryption;aes-256;no-dependency;zero-dependency;cross-platform;windows;linux;macos;docker;aspnetcore;dotnet;csharp;custom-fonts;truetype;font-embedding;font-subsetting;unicode;vector-graphics;transparency;canvas;image-fit;arc;pie-chart;gradient;dashed-lines;text-rotation;net8;net9;net10</PackageTags>
+    <PackageTags>pdf;pdf-generation;pdf-library;pdf-document-generator;pdf-reporting;dotnet-pdf;create-pdf;generate-pdf;pdf-writer;pdf-creator;free;open-source;mit;document;reporting;report;fluent-api;invoice;invoice-generator;receipt;statement;table;image;barcode;qrcode;qr-code;code128;encryption;aes-256;no-dependency;zero-dependency;cross-platform;windows;linux;macos;docker;aspnetcore;dotnet;csharp;custom-fonts;truetype;font-embedding;font-subsetting;unicode;vector-graphics;transparency;canvas;image-fit;arc;pie-chart;gradient;dashed-lines;text-rotation;net10;net11</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <PackageProjectUrl>https://github.com/sahebansari/TerraPDF</PackageProjectUrl>

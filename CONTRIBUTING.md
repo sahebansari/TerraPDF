@@ -32,8 +32,8 @@ discrimination in any form.
 
 ### Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download) (needed to build all
-  targets; the library multi-targets .NET 8, .NET 9, and .NET 10)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download) to build all targets
+- .NET 10 runtime to execute the `net10.0` test suites
 - Git
 
 ### Clone and Build
@@ -43,7 +43,6 @@ git clone https://github.com/sahebansari/TerraPDF.git
 cd TerraPDF
 dotnet restore
 dotnet build
-dotnet test
 ```
 
 ---
@@ -87,7 +86,12 @@ TerraPDF/
 
 4. Run the full test suite before pushing:
    ```sh
-   dotnet test -c Release
+   dotnet build -c Release
+   for suite in TerraPDF.Tests TerraPDF.Agents.Tests; do
+     for tfm in net10.0 net11.0; do
+       ./tests/$suite/bin/Release/$tfm/$suite || exit 1
+     done
+   done
    ```
 
 5. Open a Pull Request against `master`.
@@ -138,10 +142,13 @@ Tests live in `tests/TerraPDF.Tests/` and use **xUnit**.
 ### Running with coverage
 
 ```sh
-dotnet test -c Release --collect:"XPlat Code Coverage"
+dotnet build -c Release
+./tests/TerraPDF.Tests/bin/Release/net11.0/TerraPDF.Tests \
+  --coverage --coverage-output-format cobertura --coverage-output coverage.cobertura.xml --results-directory TestResults
 ```
 
-Coverage reports (Cobertura XML) are written to `TestResults/`.
+On Windows, add `.exe` to the executable. Coverage reports are written to
+`TestResults/` in Cobertura XML format.
 
 ---
 
