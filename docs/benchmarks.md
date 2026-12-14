@@ -14,6 +14,8 @@ in-memory stream: disk I/O is never part of the numbers.
 |-------|-----------|
 | `EndToEndBenchmarks` | `HelloWorld` (fixed per-document cost), invoice with 30 and 300 line items (header, footer, logo, table, totals) |
 | `TextBenchmarks` | 10 / 100 / 500 pages of wrapped paragraphs, the same volume as per-word styled spans, and non-WinAnsi text with a built-in font |
+| `WordWrapBenchmarks` | Oversized ASCII and Telugu words wrapped into narrow lines |
+| `BilingualDocumentBenchmarks` | A narrow receipt with 25 lines mixing English and Telugu, including embedded font subsetting |
 | `TableBenchmarks` | 100 / 1 000 / 10 000 rows: plain table with a repeating header, and a table with row and column spans |
 | `FontBenchmarks` | TrueType parsing (Lato, Noto Sans Devanagari), glyph subsetting, 10-page documents in an embedded Latin font and in Devanagari (GSUB shaping) |
 | `ImageBenchmarks` | PNG and alpha PNG decoding; documents placing the same RGBA PNG (warm and cold image cache), RGB PNG (embedded without decoding), alpha PNG and JPEG 1 and 40 times |

@@ -1,0 +1,200 @@
+build,language,case,input,cell_width_pt,embedded_matches_HarfBuzz_glyphs,embedded_matches_HarfBuzz_glyphs_and_positions,missing_glyph,actual_nominal_advance_pt,HarfBuzz_advance_pt,embedded_baselines,embedded_pypdf_text,embedded_PDFium_text,builtin_pypdf_text,builtin_PDFium_text,actual_glyph_IDs_per_line,HarfBuzz_glyph_IDs
+release,Bulgarian,wide,Фактура,,True,False,False,100.75,100.386,1,Фактура,Фактура,???????,???????,"[[255, 2209, 280, 288, 2536, 2427, 2209]]","[255, 2209, 280, 288, 2536, 2427, 2209]"
+release,Bulgarian,wide,стойност,,True,False,False,110.201,109.668,1,стойност,стойност,????????,????????,"[[2244, 288, 2398, 2761, 284, 2398, 2244, 288]]","[2244, 288, 2398, 2761, 284, 2398, 2244, 288]"
+release,Bulgarian,wide,Дължима сума,,True,False,False,181.285,180.141,1,Дължима сума,Дължима сума,??????? ????,??????? ????,"[[243, 296, 281, 277, 279, 283, 2209, 2, 2244, 2536, 283, 2209]]","[243, 296, 281, 277, 279, 283, 2209, 2, 2244, 2536, 283, 2209]"
+release,Croatian,wide,Račun,,True,False,False,70.629,70.434,1,Račun,Račun,Ra?un,Ra?un,"[[33, 45, 2242, 134, 109]]","[33, 45, 2242, 134, 109]"
+release,Croatian,wide,Đurđevac,,True,False,False,110.994,109.707,1,Đurđevac,Đurđevac,?ur?evac,?ur?evac,"[[1914, 134, 117, 57, 59, 136, 45, 49]]","[1914, 134, 117, 57, 59, 136, 45, 49]"
+release,Croatian,wide,Iznos računa,,True,False,False,142.922,142.428,1,Iznos računa,Iznos računa,Iznos ra?una,Iznos ra?una,"[[17, 140, 109, 111, 118, 2, 117, 45, 2242, 134, 109, 45]]","[17, 140, 109, 111, 118, 2, 117, 45, 2242, 134, 109, 45]"
+release,Czech,wide,Příjemce,,True,False,False,98.813,98.332,1,Příjemce,Příjemce,P?íjemce,P?íjemce,"[[30, 2434, 2333, 102, 59, 108, 49, 59]]","[30, 2434, 2333, 102, 59, 108, 49, 59]"
+release,Czech,wide,částka,,True,True,False,72.046,72.046,1,částka,částka,?ástka,?ástka,"[[2242, 2201, 118, 124, 104, 45]]","[2242, 2201, 118, 124, 104, 45]"
+release,Czech,wide,Číslo faktury,,True,False,False,144.326,144.248,1,Číslo faktury,Číslo faktury,?íslo faktury,?íslo faktury,"[[1901, 2333, 118, 1140, 111, 2, 61, 45, 104, 124, 134, 117, 139]]","[1901, 2333, 118, 1140, 111, 2, 61, 45, 104, 124, 134, 117, 139]"
+release,Danish,wide,Faktura,,True,False,False,87.035,84.981,1,Faktura,Faktura,Faktura,Faktura,"[[13, 45, 104, 124, 134, 117, 45]]","[13, 45, 104, 124, 134, 117, 45]"
+release,Danish,wide,Ærøskøbing,,True,False,False,136.409,134.771,1,Ærøskøbing,Ærøskøbing,Ærøskøbing,Ærøskøbing,"[[5, 117, 112, 118, 104, 112, 48, 98, 109, 93]]","[5, 117, 112, 118, 104, 112, 48, 98, 109, 93]"
+release,Danish,wide,Beløb i alt,,True,False,False,113.893,113.698,1,Beløb i alt,Beløb i alt,Beløb i alt,Beløb i alt,"[[6, 59, 1140, 112, 48, 2, 98, 2, 45, 1140, 124]]","[6, 59, 1140, 112, 48, 2, 98, 2, 45, 1140, 124]"
+release,Dutch,wide,Factuur,,True,False,False,87.815,85.969,1,Factuur,Factuur,Factuur,Factuur,"[[13, 45, 49, 124, 134, 134, 117]]","[13, 45, 49, 124, 134, 134, 117]"
+release,Dutch,wide,IJsselmeer,,True,False,False,118.95,118.404,1,IJsselmeer,IJsselmeer,IJsselmeer,IJsselmeer,"[[17, 19, 118, 118, 59, 1140, 108, 59, 59, 117]]","[17, 19, 118, 118, 59, 1140, 108, 59, 59, 117]"
+release,Dutch,wide,Totaalbedrag,,True,False,False,150.15,146.536,1,Totaalbedrag,Totaalbedrag,Totaalbedrag,Totaalbedrag,"[[36, 111, 124, 45, 45, 1140, 48, 59, 55, 117, 45, 93]]","[36, 111, 124, 45, 45, 1140, 48, 59, 55, 117, 45, 93]"
+release,English,wide,Invoice,,True,False,False,82.329,81.263,1,Invoice,Invoice,Invoice,Invoice,"[[17, 109, 136, 111, 98, 49, 59]]","[17, 109, 136, 111, 98, 49, 59]"
+release,English,wide,office,,False,False,False,65.351,63.44,1,office,office,office,office,"[[111, 61, 61, 98, 49, 59]]","[111, 76, 49, 59]"
+release,English,wide,Total amount,,True,False,False,152.503,148.915,1,Total amount,Total amount,Total amount,Total amount,"[[36, 111, 124, 45, 1140, 2, 45, 108, 111, 134, 109, 124]]","[36, 111, 124, 45, 1140, 2, 45, 108, 111, 134, 109, 124]"
+release,Estonian,wide,Arve,,True,False,False,54.21,53.794,1,Arve,Arve,Arve,Arve,"[[3, 117, 136, 59]]","[3, 117, 136, 59]"
+release,Estonian,wide,Müügiarve,,True,False,False,122.421,121.823,1,Müügiarve,Müügiarve,Müügiarve,Müügiarve,"[[24, 2497, 2497, 93, 98, 45, 117, 136, 59]]","[24, 2497, 2497, 93, 98, 45, 117, 136, 59]"
+release,Estonian,wide,Võlgnevus,,True,False,False,119.405,117.169,1,Võlgnevus,Võlgnevus,Võlgnevus,Võlgnevus,"[[40, 2391, 1140, 93, 109, 59, 136, 134, 118]]","[40, 2391, 1140, 93, 109, 59, 136, 134, 118]"
+release,Finnish,wide,Lasku,,True,True,False,65.234,65.234,1,Lasku,Lasku,Lasku,Lasku,"[[21, 45, 118, 104, 134]]","[21, 45, 118, 104, 134]"
+release,Finnish,wide,Eräpäivä,,True,False,False,97.474,96.616,1,Eräpäivä,Eräpäivä,Eräpäivä,Eräpäivä,"[[11, 117, 2204, 114, 2204, 98, 136, 2204]]","[11, 117, 2204, 114, 2204, 98, 136, 2204]"
+release,Finnish,wide,Maksettava määrä,,False,False,False,209.43,207.298,1,Maksettava määrä,Maksettava määrä,Maksettava määrä,Maksettava määrä,"[[24, 45, 104, 118, 59, 124, 124, 45, 136, 45, 2, 108, 2204, 2204, 117, 2204]]","[24, 45, 104, 118, 59, 130, 45, 136, 45, 2, 108, 2204, 2204, 117, 2204]"
+release,French,wide,Échéance,,True,False,False,109.239,108.381,1,Échéance,Échéance,Échéance,Échéance,"[[1917, 49, 95, 2256, 45, 109, 49, 59]]","[1917, 49, 95, 2256, 45, 109, 49, 59]"
+release,French,wide,cœur,,True,False,False,59.072,58.838,1,cœur,cœur,cœur,cœur,"[[49, 113, 134, 117]]","[49, 113, 134, 117]"
+release,French,wide,Montant dû,,True,False,False,135.174,134.407,1,Montant dû,Montant dû,Montant dû,Montant dû,"[[24, 111, 109, 124, 45, 109, 124, 2, 55, 2496]]","[24, 111, 109, 124, 45, 109, 124, 2, 55, 2496]"
+release,German,wide,Rechnung,,True,False,False,113.971,113.126,1,Rechnung,Rechnung,Rechnung,Rechnung,"[[33, 59, 49, 95, 109, 134, 109, 93]]","[33, 59, 49, 95, 109, 134, 109, 93]"
+release,German,wide,Straße,,True,False,False,74.62,73.827,1,Straße,Straße,Straße,Straße,"[[34, 124, 117, 45, 122, 59]]","[34, 124, 117, 45, 122, 59]"
+release,German,wide,Fälliger Betrag,,True,False,False,165.269,162.175,1,Fälliger Betrag,Fälliger Betrag,Fälliger Betrag,Fälliger Betrag,"[[13, 2204, 1140, 1140, 98, 93, 59, 117, 2, 6, 59, 124, 117, 45, 93]]","[13, 2204, 1140, 1140, 98, 93, 59, 117, 2, 6, 59, 124, 117, 45, 93]"
+release,Greek,wide,Τιμολόγιο,,True,False,False,117.039,112.632,1,Τιμολόγιο,Τιμολόγιο,?????????,?????????,"[[2130, 219, 221, 2396, 220, 2397, 212, 219, 2396]]","[2130, 219, 221, 2396, 220, 2397, 212, 219, 2396]"
+release,Greek,wide,Μαΐου,,True,False,False,75.53,75.023,1,Μαΐου,Μαΐου,?????,?????,"[[2044, 209, 2668, 2396, 230]]","[2044, 209, 2668, 2396, 230]"
+release,Greek,wide,Συνολικό ποσό,,True,False,False,174.824,172.367,1,Συνολικό ποσό,Συνολικό ποσό,???????? ????,???????? ????,"[[205, 230, 222, 2396, 220, 219, 2361, 2397, 2, 225, 2396, 227, 2397]]","[205, 230, 222, 2396, 220, 219, 2361, 2397, 2, 225, 2396, 227, 2397]"
+release,Hungarian,wide,Számla,,True,False,False,79.222,78.78,1,Számla,Számla,Számla,Számla,"[[34, 140, 2201, 108, 1140, 45]]","[34, 140, 2201, 108, 1140, 45]"
+release,Hungarian,wide,Gyűjtő,,True,False,False,77.181,76.622,1,Gyűjtő,Gyűjtő,Gy?jt?,Gy?jt?,"[[14, 139, 2501, 102, 124, 2395]]","[14, 139, 2501, 102, 124, 2395]"
+release,Hungarian,wide,Fizetendő összeg,,True,False,False,196.196,195.494,1,Fizetendő összeg,Fizetendő összeg,Fizetend? összeg,Fizetend? összeg,"[[13, 98, 140, 59, 124, 59, 109, 55, 2395, 2, 2392, 118, 118, 140, 59, 93]]","[13, 98, 140, 59, 124, 59, 109, 55, 2395, 2, 2392, 118, 118, 140, 59, 93]"
+release,Irish,wide,Sonrasc,,True,False,False,89.414,89.128,1,Sonrasc,Sonrasc,Sonrasc,Sonrasc,"[[34, 111, 109, 117, 45, 118, 49]]","[34, 111, 109, 117, 45, 118, 49]"
+release,Irish,wide,Íocaíocht,,True,False,False,104.585,104.0,1,Íocaíocht,Íocaíocht,Íocaíocht,Íocaíocht,"[[1992, 111, 49, 45, 2333, 111, 49, 95, 124]]","[1992, 111, 49, 45, 2333, 111, 49, 95, 124]"
+release,Irish,wide,Méid iomlán,,True,False,False,141.258,140.855,1,Méid iomlán,Méid iomlán,Méid iomlán,Méid iomlán,"[[24, 2256, 98, 55, 2, 98, 111, 108, 1140, 2201, 109]]","[24, 2256, 98, 55, 2, 98, 111, 108, 1140, 2201, 109]"
+release,Italian,wide,Fattura,,False,False,False,83.148,80.041,1,Fattura,Fattura,Fattura,Fattura,"[[13, 45, 124, 124, 134, 117, 45]]","[13, 45, 130, 134, 117, 45]"
+release,Italian,wide,città,,False,False,False,50.219,49.335,1,città,città,città,città,"[[49, 98, 124, 124, 2200]]","[49, 98, 130, 2200]"
+release,Italian,wide,Quantità totale,,False,False,False,173.368,173.147,1,Quantità totale,Quantità totale,Quantità totale,Quantità totale,"[[32, 134, 45, 109, 124, 98, 124, 2200, 2, 124, 111, 124, 45, 1140, 59]]","[32, 134, 45, 109, 2462, 124, 2200, 2, 124, 111, 124, 45, 1140, 59]"
+release,Latvian,wide,Rēķins,,True,False,False,75.231,74.386,1,Rēķins,Rēķins,R??ins,R??ins,"[[33, 2260, 2355, 98, 109, 118]]","[33, 2260, 2355, 98, 109, 118]"
+release,Latvian,wide,Ķekava,,True,False,False,83.421,81.874,1,Ķekava,Ķekava,?ekava,?ekava,"[[2029, 59, 104, 45, 136, 45]]","[2029, 59, 104, 45, 136, 45]"
+release,Latvian,wide,Maksājuma summa,,True,False,False,217.594,217.204,1,Maksājuma summa,Maksājuma summa,Maks?juma summa,Maks?juma summa,"[[24, 45, 104, 118, 2205, 102, 134, 108, 45, 2, 118, 134, 108, 108, 45]]","[24, 45, 104, 118, 2205, 102, 134, 108, 45, 2, 118, 134, 108, 108, 45]"
+release,Lithuanian,wide,Sąskaita,,True,False,False,92.898,92.716,1,Sąskaita,Sąskaita,S?skaita,S?skaita,"[[34, 46, 118, 104, 45, 98, 124, 45]]","[34, 46, 118, 104, 45, 98, 124, 45]"
+release,Lithuanian,wide,grąžinimas,,True,False,False,120.211,120.003,1,grąžinimas,grąžinimas,gr?žinimas,gr?žinimas,"[[93, 117, 46, 2548, 98, 109, 98, 108, 45, 118]]","[93, 117, 46, 2548, 98, 109, 98, 108, 45, 118]"
+release,Lithuanian,wide,Mokėtina suma,,False,False,False,175.526,174.746,1,Mokėtina suma,Mokėtina suma,Mok?tina suma,Mok?tina suma,"[[24, 111, 104, 2262, 124, 98, 109, 45, 2, 118, 134, 108, 45]]","[24, 111, 104, 2262, 2462, 109, 45, 2, 118, 134, 108, 45]"
+release,Maltese,wide,Ħlas,,True,False,False,50.362,50.063,1,Ħlas,Ħlas,?las,?las,"[[16, 1140, 45, 118]]","[16, 1140, 45, 118]"
+release,Maltese,wide,Żejtun,,True,False,False,73.944,73.32,1,Żejtun,Żejtun,?ejtun,?ejtun,"[[2195, 59, 102, 124, 134, 109]]","[2195, 59, 102, 124, 134, 109]"
+release,Maltese,wide,Ammont dovut,,True,False,False,172.133,171.535,1,Ammont dovut,Ammont dovut,Ammont dovut,Ammont dovut,"[[3, 108, 108, 111, 109, 124, 2, 55, 111, 136, 134, 124]]","[3, 108, 108, 111, 109, 124, 2, 55, 111, 136, 134, 124]"
+release,Polish,wide,Łódź,,True,False,False,54.795,53.846,1,Łódź,Łódź,?ód?,?ód?,"[[22, 2389, 55, 2547]]","[22, 2389, 55, 2547]"
+release,Polish,wide,Płatność,,True,False,False,98.8,98.553,1,Płatność,Płatność,P?atno??,P?atno??,"[[30, 106, 45, 124, 109, 111, 2443, 2240]]","[30, 106, 45, 124, 109, 111, 2443, 2240]"
+release,Polish,wide,Kwota należna,,True,False,False,167.765,166.322,1,Kwota należna,Kwota należna,Kwota nale?na,Kwota nale?na,"[[20, 137, 111, 124, 45, 2, 109, 45, 1140, 59, 2549, 109, 45]]","[20, 137, 111, 124, 45, 2, 109, 45, 1140, 59, 2549, 109, 45]"
+release,Portuguese,wide,Fatura,,True,False,False,73.827,71.604,1,Fatura,Fatura,Fatura,Fatura,"[[13, 45, 124, 134, 117, 45]]","[13, 45, 124, 134, 117, 45]"
+release,Portuguese,wide,cobrança,,True,False,False,103.961,103.519,1,cobrança,cobrança,cobrança,cobrança,"[[49, 111, 48, 117, 45, 109, 50, 45]]","[49, 111, 48, 117, 45, 109, 50, 45]"
+release,Portuguese,wide,Montante líquido,,True,False,False,196.82,195.988,1,Montante líquido,Montante líquido,Montante líquido,Montante líquido,"[[24, 111, 109, 124, 45, 109, 124, 59, 2, 1140, 2333, 116, 134, 98, 55, 111]]","[24, 111, 109, 124, 45, 109, 124, 59, 2, 1140, 2333, 116, 134, 98, 55, 111]"
+release,Romanian,wide,Factură,,True,False,False,86.242,84.188,1,Factură,Factură,Factur?,Factur?,"[[13, 45, 49, 124, 134, 117, 2206]]","[13, 45, 49, 124, 134, 117, 2206]"
+release,Romanian,wide,Iași,,True,False,False,37.7,37.31,1,Iași,Iași,Ia?i,Ia?i,"[[17, 45, 2446, 98]]","[17, 45, 2446, 98]"
+release,Romanian,wide,Sumă de plată,,True,False,False,160.381,159.952,1,Sumă de plată,Sumă de plată,Sum? de plat?,Sum? de plat?,"[[34, 134, 108, 2206, 2, 55, 59, 2, 114, 1140, 45, 124, 2206]]","[34, 134, 108, 2206, 2, 55, 59, 2, 114, 1140, 45, 124, 2206]"
+release,Slovak,wide,Faktúra,,True,False,False,87.035,84.981,1,Faktúra,Faktúra,Faktúra,Faktúra,"[[13, 45, 104, 124, 2495, 117, 45]]","[13, 45, 104, 124, 2495, 117, 45]"
+release,Slovak,wide,Ľubomír,,True,False,False,94.237,93.496,1,Ľubomír,Ľubomír,?ubomír,?ubomír,"[[23, 134, 48, 111, 108, 2333, 117]]","[23, 134, 48, 111, 108, 2333, 117]"
+release,Slovak,wide,Celková čiastka,,True,False,False,176.462,174.811,1,Celková čiastka,Celková čiastka,Celková ?iastka,Celková ?iastka,"[[7, 59, 1140, 104, 111, 136, 2201, 2, 2242, 98, 45, 118, 124, 104, 45]]","[7, 59, 1140, 104, 111, 136, 2201, 2, 2242, 98, 45, 118, 124, 104, 45]"
+release,Slovenian,wide,Račun,,True,False,False,70.629,70.434,1,Račun,Račun,Ra?un,Ra?un,"[[33, 45, 2242, 134, 109]]","[33, 45, 2242, 134, 109]"
+release,Slovenian,wide,plačilo,,True,True,False,73.164,73.164,1,plačilo,plačilo,pla?ilo,pla?ilo,"[[114, 1140, 45, 2242, 98, 1140, 111]]","[114, 1140, 45, 2242, 98, 1140, 111]"
+release,Slovenian,wide,Skupni znesek,,True,False,False,161.967,161.746,1,Skupni znesek,Skupni znesek,Skupni znesek,Skupni znesek,"[[34, 104, 134, 114, 109, 98, 2, 140, 109, 59, 118, 59, 104]]","[34, 104, 134, 114, 109, 98, 2, 140, 109, 59, 118, 59, 104]"
+release,Spanish,wide,Factura,,True,False,False,86.242,84.188,1,Factura,Factura,Factura,Factura,"[[13, 45, 49, 124, 134, 117, 45]]","[13, 45, 49, 124, 134, 117, 45]"
+release,Spanish,wide,Peña,,True,False,False,56.771,56.082,1,Peña,Peña,Peña,Peña,"[[30, 59, 2379, 45]]","[30, 59, 2379, 45]"
+release,Spanish,wide,Importe líquido,,True,False,False,174.122,173.862,1,Importe líquido,Importe líquido,Importe líquido,Importe líquido,"[[17, 108, 114, 111, 117, 124, 59, 2, 1140, 2333, 116, 134, 98, 55, 111]]","[17, 108, 114, 111, 117, 124, 59, 2, 1140, 2333, 116, 134, 98, 55, 111]"
+release,Swedish,wide,Faktura,,True,False,False,87.035,84.981,1,Faktura,Faktura,Faktura,Faktura,"[[13, 45, 104, 124, 134, 117, 45]]","[13, 45, 104, 124, 134, 117, 45]"
+release,Swedish,wide,Örebro,,True,False,False,82.771,81.445,1,Örebro,Örebro,Örebro,Örebro,"[[2065, 117, 59, 48, 117, 111]]","[2065, 117, 59, 48, 117, 111]"
+release,Swedish,wide,Belopp att betala,,False,False,False,195.026,193.687,1,Belopp att betala,Belopp att betala,Belopp att betala,Belopp att betala,"[[6, 59, 1140, 111, 114, 114, 2, 45, 124, 124, 2, 48, 59, 124, 45, 1140, 45]]","[6, 59, 1140, 111, 114, 114, 2, 45, 130, 2, 48, 59, 124, 45, 1140, 45]"
+release,French,NFD,Échéance,,False,False,False,109.239,108.381,1,Échéance,Échéance,E?che?ance,E?che?ance,"[[11, 1577, 49, 95, 59, 1577, 45, 109, 49, 59]]","[1917, 49, 95, 2256, 45, 109, 49, 59]"
+release,Greek,NFD,Μαΐου,,False,False,False,75.53,75.023,1,Μαΐου,Μαΐου,???????,???????,"[[2044, 209, 219, 1585, 1577, 2396, 230]]","[2044, 209, 2668, 2396, 230]"
+release,Romanian,NFD,Iași,,False,False,False,37.7,37.31,1,Iași,Iași,Ias?i,Ias?i,"[[17, 45, 118, 1777, 98]]","[17, 45, 2446, 98]"
+release,German,NFD,Fälliger,,False,False,False,82.849,80.795,1,Fälliger,Fälliger,Fa?lliger,Fa?lliger,"[[13, 45, 1585, 1140, 1140, 98, 93, 59, 117]]","[13, 2204, 1140, 1140, 98, 93, 59, 117]"
+release,Polish,NFD,Łódź,,False,False,False,54.782,53.846,1,Łódź,Łódź,?o?dz?,?o?dz?,"[[22, 111, 1577, 55, 140, 1577]]","[22, 2389, 55, 2547]"
+release,French,narrow,é,8,False,,False,13.728,13.728,2,"e
+́","e
+́","e
+?",e?,"[[59], [1577]]",[2256]
+release,Romanian,narrow,ș,8,False,,False,11.258,11.258,2,"s
+̦",ș,"s
+?",s?,"[[118], [1777]]",[2446]
+release,Greek,narrow,ΐ,6,False,,False,6.89,6.89,2,"ι
+̈́","ι
+̈́","?
+?
+?",???,"[[219], [1585, 1577]]",[2668]
+release,French,narrow,"1 234,56 €",55,False,,False,118.118,124.618,3,"1
+234,
+56 €","1
+234,
+56 €","1
+234,
+56 €","1
+234,
+56 €","[[400], [401, 402, 403, 311], [404, 1141, 2, 360]]","[400, 1377, 401, 402, 403, 311, 404, 1141, 2, 360]"
+release,French,amount,"1 234,56 €",,True,True,False,124.618,124.618,1,"1 234,56 €","1 234,56 €","1?234,56 €","1?234,56 €","[[400, 1377, 401, 402, 403, 311, 404, 1141, 2, 360]]","[400, 1377, 401, 402, 403, 311, 404, 1141, 2, 360]"
+release,French,narrow,"Total 1 234,56 €",135,False,,False,183.248,186.342,2,"Total 1
+234,56 €","Total 1
+234,56 €","Total 1
+234,56 €","Total 1
+234,56 €","[[36, 111, 124, 45, 1140, 2, 400], [401, 402, 403, 311, 404, 1141, 2, 360]]","[36, 111, 124, 45, 1140, 2, 400, 1377, 401, 402, 403, 311, 404, 1141, 2, 360]"
+candidate,Bulgarian,wide,Фактура,,True,False,False,100.75,100.386,1,Фактура,Фактура,???????,???????,"[[255, 2209, 280, 288, 2536, 2427, 2209]]","[255, 2209, 280, 288, 2536, 2427, 2209]"
+candidate,Bulgarian,wide,стойност,,True,False,False,110.201,109.668,1,стойност,стойност,????????,????????,"[[2244, 288, 2398, 2761, 284, 2398, 2244, 288]]","[2244, 288, 2398, 2761, 284, 2398, 2244, 288]"
+candidate,Bulgarian,wide,Дължима сума,,True,False,False,181.285,180.141,1,Дължима сума,Дължима сума,??????? ????,??????? ????,"[[243, 296, 281, 277, 279, 283, 2209, 2, 2244, 2536, 283, 2209]]","[243, 296, 281, 277, 279, 283, 2209, 2, 2244, 2536, 283, 2209]"
+candidate,Croatian,wide,Račun,,True,False,False,70.629,70.434,1,Račun,Račun,Ra?un,Ra?un,"[[33, 45, 2242, 134, 109]]","[33, 45, 2242, 134, 109]"
+candidate,Croatian,wide,Đurđevac,,True,False,False,110.994,109.707,1,Đurđevac,Đurđevac,?ur?evac,?ur?evac,"[[1914, 134, 117, 57, 59, 136, 45, 49]]","[1914, 134, 117, 57, 59, 136, 45, 49]"
+candidate,Croatian,wide,Iznos računa,,True,False,False,142.922,142.428,1,Iznos računa,Iznos računa,Iznos ra?una,Iznos ra?una,"[[17, 140, 109, 111, 118, 2, 117, 45, 2242, 134, 109, 45]]","[17, 140, 109, 111, 118, 2, 117, 45, 2242, 134, 109, 45]"
+candidate,Czech,wide,Příjemce,,True,False,False,98.813,98.332,1,Příjemce,Příjemce,P?íjemce,P?íjemce,"[[30, 2434, 2333, 102, 59, 108, 49, 59]]","[30, 2434, 2333, 102, 59, 108, 49, 59]"
+candidate,Czech,wide,částka,,True,True,False,72.046,72.046,1,částka,částka,?ástka,?ástka,"[[2242, 2201, 118, 124, 104, 45]]","[2242, 2201, 118, 124, 104, 45]"
+candidate,Czech,wide,Číslo faktury,,True,False,False,144.326,144.248,1,Číslo faktury,Číslo faktury,?íslo faktury,?íslo faktury,"[[1901, 2333, 118, 1140, 111, 2, 61, 45, 104, 124, 134, 117, 139]]","[1901, 2333, 118, 1140, 111, 2, 61, 45, 104, 124, 134, 117, 139]"
+candidate,Danish,wide,Faktura,,True,False,False,87.035,84.981,1,Faktura,Faktura,Faktura,Faktura,"[[13, 45, 104, 124, 134, 117, 45]]","[13, 45, 104, 124, 134, 117, 45]"
+candidate,Danish,wide,Ærøskøbing,,True,False,False,136.409,134.771,1,Ærøskøbing,Ærøskøbing,Ærøskøbing,Ærøskøbing,"[[5, 117, 112, 118, 104, 112, 48, 98, 109, 93]]","[5, 117, 112, 118, 104, 112, 48, 98, 109, 93]"
+candidate,Danish,wide,Beløb i alt,,True,False,False,113.893,113.698,1,Beløb i alt,Beløb i alt,Beløb i alt,Beløb i alt,"[[6, 59, 1140, 112, 48, 2, 98, 2, 45, 1140, 124]]","[6, 59, 1140, 112, 48, 2, 98, 2, 45, 1140, 124]"
+candidate,Dutch,wide,Factuur,,True,False,False,87.815,85.969,1,Factuur,Factuur,Factuur,Factuur,"[[13, 45, 49, 124, 134, 134, 117]]","[13, 45, 49, 124, 134, 134, 117]"
+candidate,Dutch,wide,IJsselmeer,,True,False,False,118.95,118.404,1,IJsselmeer,IJsselmeer,IJsselmeer,IJsselmeer,"[[17, 19, 118, 118, 59, 1140, 108, 59, 59, 117]]","[17, 19, 118, 118, 59, 1140, 108, 59, 59, 117]"
+candidate,Dutch,wide,Totaalbedrag,,True,False,False,150.15,146.536,1,Totaalbedrag,Totaalbedrag,Totaalbedrag,Totaalbedrag,"[[36, 111, 124, 45, 45, 1140, 48, 59, 55, 117, 45, 93]]","[36, 111, 124, 45, 45, 1140, 48, 59, 55, 117, 45, 93]"
+candidate,English,wide,Invoice,,True,False,False,82.329,81.263,1,Invoice,Invoice,Invoice,Invoice,"[[17, 109, 136, 111, 98, 49, 59]]","[17, 109, 136, 111, 98, 49, 59]"
+candidate,English,wide,office,,False,False,False,65.351,63.44,1,office,office,office,office,"[[111, 61, 61, 98, 49, 59]]","[111, 76, 49, 59]"
+candidate,English,wide,Total amount,,True,False,False,152.503,148.915,1,Total amount,Total amount,Total amount,Total amount,"[[36, 111, 124, 45, 1140, 2, 45, 108, 111, 134, 109, 124]]","[36, 111, 124, 45, 1140, 2, 45, 108, 111, 134, 109, 124]"
+candidate,Estonian,wide,Arve,,True,False,False,54.21,53.794,1,Arve,Arve,Arve,Arve,"[[3, 117, 136, 59]]","[3, 117, 136, 59]"
+candidate,Estonian,wide,Müügiarve,,True,False,False,122.421,121.823,1,Müügiarve,Müügiarve,Müügiarve,Müügiarve,"[[24, 2497, 2497, 93, 98, 45, 117, 136, 59]]","[24, 2497, 2497, 93, 98, 45, 117, 136, 59]"
+candidate,Estonian,wide,Võlgnevus,,True,False,False,119.405,117.169,1,Võlgnevus,Võlgnevus,Võlgnevus,Võlgnevus,"[[40, 2391, 1140, 93, 109, 59, 136, 134, 118]]","[40, 2391, 1140, 93, 109, 59, 136, 134, 118]"
+candidate,Finnish,wide,Lasku,,True,True,False,65.234,65.234,1,Lasku,Lasku,Lasku,Lasku,"[[21, 45, 118, 104, 134]]","[21, 45, 118, 104, 134]"
+candidate,Finnish,wide,Eräpäivä,,True,False,False,97.474,96.616,1,Eräpäivä,Eräpäivä,Eräpäivä,Eräpäivä,"[[11, 117, 2204, 114, 2204, 98, 136, 2204]]","[11, 117, 2204, 114, 2204, 98, 136, 2204]"
+candidate,Finnish,wide,Maksettava määrä,,False,False,False,209.43,207.298,1,Maksettava määrä,Maksettava määrä,Maksettava määrä,Maksettava määrä,"[[24, 45, 104, 118, 59, 124, 124, 45, 136, 45, 2, 108, 2204, 2204, 117, 2204]]","[24, 45, 104, 118, 59, 130, 45, 136, 45, 2, 108, 2204, 2204, 117, 2204]"
+candidate,French,wide,Échéance,,True,False,False,109.239,108.381,1,Échéance,Échéance,Échéance,Échéance,"[[1917, 49, 95, 2256, 45, 109, 49, 59]]","[1917, 49, 95, 2256, 45, 109, 49, 59]"
+candidate,French,wide,cœur,,True,False,False,59.072,58.838,1,cœur,cœur,cœur,cœur,"[[49, 113, 134, 117]]","[49, 113, 134, 117]"
+candidate,French,wide,Montant dû,,True,False,False,135.174,134.407,1,Montant dû,Montant dû,Montant dû,Montant dû,"[[24, 111, 109, 124, 45, 109, 124, 2, 55, 2496]]","[24, 111, 109, 124, 45, 109, 124, 2, 55, 2496]"
+candidate,German,wide,Rechnung,,True,False,False,113.971,113.126,1,Rechnung,Rechnung,Rechnung,Rechnung,"[[33, 59, 49, 95, 109, 134, 109, 93]]","[33, 59, 49, 95, 109, 134, 109, 93]"
+candidate,German,wide,Straße,,True,False,False,74.62,73.827,1,Straße,Straße,Straße,Straße,"[[34, 124, 117, 45, 122, 59]]","[34, 124, 117, 45, 122, 59]"
+candidate,German,wide,Fälliger Betrag,,True,False,False,165.269,162.175,1,Fälliger Betrag,Fälliger Betrag,Fälliger Betrag,Fälliger Betrag,"[[13, 2204, 1140, 1140, 98, 93, 59, 117, 2, 6, 59, 124, 117, 45, 93]]","[13, 2204, 1140, 1140, 98, 93, 59, 117, 2, 6, 59, 124, 117, 45, 93]"
+candidate,Greek,wide,Τιμολόγιο,,True,False,False,117.039,112.632,1,Τιμολόγιο,Τιμολόγιο,?????????,?????????,"[[2130, 219, 221, 2396, 220, 2397, 212, 219, 2396]]","[2130, 219, 221, 2396, 220, 2397, 212, 219, 2396]"
+candidate,Greek,wide,Μαΐου,,True,False,False,75.53,75.023,1,Μαΐου,Μαΐου,?????,?????,"[[2044, 209, 2668, 2396, 230]]","[2044, 209, 2668, 2396, 230]"
+candidate,Greek,wide,Συνολικό ποσό,,True,False,False,174.824,172.367,1,Συνολικό ποσό,Συνολικό ποσό,???????? ????,???????? ????,"[[205, 230, 222, 2396, 220, 219, 2361, 2397, 2, 225, 2396, 227, 2397]]","[205, 230, 222, 2396, 220, 219, 2361, 2397, 2, 225, 2396, 227, 2397]"
+candidate,Hungarian,wide,Számla,,True,False,False,79.222,78.78,1,Számla,Számla,Számla,Számla,"[[34, 140, 2201, 108, 1140, 45]]","[34, 140, 2201, 108, 1140, 45]"
+candidate,Hungarian,wide,Gyűjtő,,True,False,False,77.181,76.622,1,Gyűjtő,Gyűjtő,Gy?jt?,Gy?jt?,"[[14, 139, 2501, 102, 124, 2395]]","[14, 139, 2501, 102, 124, 2395]"
+candidate,Hungarian,wide,Fizetendő összeg,,True,False,False,196.196,195.494,1,Fizetendő összeg,Fizetendő összeg,Fizetend? összeg,Fizetend? összeg,"[[13, 98, 140, 59, 124, 59, 109, 55, 2395, 2, 2392, 118, 118, 140, 59, 93]]","[13, 98, 140, 59, 124, 59, 109, 55, 2395, 2, 2392, 118, 118, 140, 59, 93]"
+candidate,Irish,wide,Sonrasc,,True,False,False,89.414,89.128,1,Sonrasc,Sonrasc,Sonrasc,Sonrasc,"[[34, 111, 109, 117, 45, 118, 49]]","[34, 111, 109, 117, 45, 118, 49]"
+candidate,Irish,wide,Íocaíocht,,True,False,False,104.585,104.0,1,Íocaíocht,Íocaíocht,Íocaíocht,Íocaíocht,"[[1992, 111, 49, 45, 2333, 111, 49, 95, 124]]","[1992, 111, 49, 45, 2333, 111, 49, 95, 124]"
+candidate,Irish,wide,Méid iomlán,,True,False,False,141.258,140.855,1,Méid iomlán,Méid iomlán,Méid iomlán,Méid iomlán,"[[24, 2256, 98, 55, 2, 98, 111, 108, 1140, 2201, 109]]","[24, 2256, 98, 55, 2, 98, 111, 108, 1140, 2201, 109]"
+candidate,Italian,wide,Fattura,,False,False,False,83.148,80.041,1,Fattura,Fattura,Fattura,Fattura,"[[13, 45, 124, 124, 134, 117, 45]]","[13, 45, 130, 134, 117, 45]"
+candidate,Italian,wide,città,,False,False,False,50.219,49.335,1,città,città,città,città,"[[49, 98, 124, 124, 2200]]","[49, 98, 130, 2200]"
+candidate,Italian,wide,Quantità totale,,False,False,False,173.368,173.147,1,Quantità totale,Quantità totale,Quantità totale,Quantità totale,"[[32, 134, 45, 109, 124, 98, 124, 2200, 2, 124, 111, 124, 45, 1140, 59]]","[32, 134, 45, 109, 2462, 124, 2200, 2, 124, 111, 124, 45, 1140, 59]"
+candidate,Latvian,wide,Rēķins,,True,False,False,75.231,74.386,1,Rēķins,Rēķins,R??ins,R??ins,"[[33, 2260, 2355, 98, 109, 118]]","[33, 2260, 2355, 98, 109, 118]"
+candidate,Latvian,wide,Ķekava,,True,False,False,83.421,81.874,1,Ķekava,Ķekava,?ekava,?ekava,"[[2029, 59, 104, 45, 136, 45]]","[2029, 59, 104, 45, 136, 45]"
+candidate,Latvian,wide,Maksājuma summa,,True,False,False,217.594,217.204,1,Maksājuma summa,Maksājuma summa,Maks?juma summa,Maks?juma summa,"[[24, 45, 104, 118, 2205, 102, 134, 108, 45, 2, 118, 134, 108, 108, 45]]","[24, 45, 104, 118, 2205, 102, 134, 108, 45, 2, 118, 134, 108, 108, 45]"
+candidate,Lithuanian,wide,Sąskaita,,True,False,False,92.898,92.716,1,Sąskaita,Sąskaita,S?skaita,S?skaita,"[[34, 46, 118, 104, 45, 98, 124, 45]]","[34, 46, 118, 104, 45, 98, 124, 45]"
+candidate,Lithuanian,wide,grąžinimas,,True,False,False,120.211,120.003,1,grąžinimas,grąžinimas,gr?žinimas,gr?žinimas,"[[93, 117, 46, 2548, 98, 109, 98, 108, 45, 118]]","[93, 117, 46, 2548, 98, 109, 98, 108, 45, 118]"
+candidate,Lithuanian,wide,Mokėtina suma,,False,False,False,175.526,174.746,1,Mokėtina suma,Mokėtina suma,Mok?tina suma,Mok?tina suma,"[[24, 111, 104, 2262, 124, 98, 109, 45, 2, 118, 134, 108, 45]]","[24, 111, 104, 2262, 2462, 109, 45, 2, 118, 134, 108, 45]"
+candidate,Maltese,wide,Ħlas,,True,False,False,50.362,50.063,1,Ħlas,Ħlas,?las,?las,"[[16, 1140, 45, 118]]","[16, 1140, 45, 118]"
+candidate,Maltese,wide,Żejtun,,True,False,False,73.944,73.32,1,Żejtun,Żejtun,?ejtun,?ejtun,"[[2195, 59, 102, 124, 134, 109]]","[2195, 59, 102, 124, 134, 109]"
+candidate,Maltese,wide,Ammont dovut,,True,False,False,172.133,171.535,1,Ammont dovut,Ammont dovut,Ammont dovut,Ammont dovut,"[[3, 108, 108, 111, 109, 124, 2, 55, 111, 136, 134, 124]]","[3, 108, 108, 111, 109, 124, 2, 55, 111, 136, 134, 124]"
+candidate,Polish,wide,Łódź,,True,False,False,54.795,53.846,1,Łódź,Łódź,?ód?,?ód?,"[[22, 2389, 55, 2547]]","[22, 2389, 55, 2547]"
+candidate,Polish,wide,Płatność,,True,False,False,98.8,98.553,1,Płatność,Płatność,P?atno??,P?atno??,"[[30, 106, 45, 124, 109, 111, 2443, 2240]]","[30, 106, 45, 124, 109, 111, 2443, 2240]"
+candidate,Polish,wide,Kwota należna,,True,False,False,167.765,166.322,1,Kwota należna,Kwota należna,Kwota nale?na,Kwota nale?na,"[[20, 137, 111, 124, 45, 2, 109, 45, 1140, 59, 2549, 109, 45]]","[20, 137, 111, 124, 45, 2, 109, 45, 1140, 59, 2549, 109, 45]"
+candidate,Portuguese,wide,Fatura,,True,False,False,73.827,71.604,1,Fatura,Fatura,Fatura,Fatura,"[[13, 45, 124, 134, 117, 45]]","[13, 45, 124, 134, 117, 45]"
+candidate,Portuguese,wide,cobrança,,True,False,False,103.961,103.519,1,cobrança,cobrança,cobrança,cobrança,"[[49, 111, 48, 117, 45, 109, 50, 45]]","[49, 111, 48, 117, 45, 109, 50, 45]"
+candidate,Portuguese,wide,Montante líquido,,True,False,False,196.82,195.988,1,Montante líquido,Montante líquido,Montante líquido,Montante líquido,"[[24, 111, 109, 124, 45, 109, 124, 59, 2, 1140, 2333, 116, 134, 98, 55, 111]]","[24, 111, 109, 124, 45, 109, 124, 59, 2, 1140, 2333, 116, 134, 98, 55, 111]"
+candidate,Romanian,wide,Factură,,True,False,False,86.242,84.188,1,Factură,Factură,Factur?,Factur?,"[[13, 45, 49, 124, 134, 117, 2206]]","[13, 45, 49, 124, 134, 117, 2206]"
+candidate,Romanian,wide,Iași,,True,False,False,37.7,37.31,1,Iași,Iași,Ia?i,Ia?i,"[[17, 45, 2446, 98]]","[17, 45, 2446, 98]"
+candidate,Romanian,wide,Sumă de plată,,True,False,False,160.381,159.952,1,Sumă de plată,Sumă de plată,Sum? de plat?,Sum? de plat?,"[[34, 134, 108, 2206, 2, 55, 59, 2, 114, 1140, 45, 124, 2206]]","[34, 134, 108, 2206, 2, 55, 59, 2, 114, 1140, 45, 124, 2206]"
+candidate,Slovak,wide,Faktúra,,True,False,False,87.035,84.981,1,Faktúra,Faktúra,Faktúra,Faktúra,"[[13, 45, 104, 124, 2495, 117, 45]]","[13, 45, 104, 124, 2495, 117, 45]"
+candidate,Slovak,wide,Ľubomír,,True,False,False,94.237,93.496,1,Ľubomír,Ľubomír,?ubomír,?ubomír,"[[23, 134, 48, 111, 108, 2333, 117]]","[23, 134, 48, 111, 108, 2333, 117]"
+candidate,Slovak,wide,Celková čiastka,,True,False,False,176.462,174.811,1,Celková čiastka,Celková čiastka,Celková ?iastka,Celková ?iastka,"[[7, 59, 1140, 104, 111, 136, 2201, 2, 2242, 98, 45, 118, 124, 104, 45]]","[7, 59, 1140, 104, 111, 136, 2201, 2, 2242, 98, 45, 118, 124, 104, 45]"
+candidate,Slovenian,wide,Račun,,True,False,False,70.629,70.434,1,Račun,Račun,Ra?un,Ra?un,"[[33, 45, 2242, 134, 109]]","[33, 45, 2242, 134, 109]"
+candidate,Slovenian,wide,plačilo,,True,True,False,73.164,73.164,1,plačilo,plačilo,pla?ilo,pla?ilo,"[[114, 1140, 45, 2242, 98, 1140, 111]]","[114, 1140, 45, 2242, 98, 1140, 111]"
+candidate,Slovenian,wide,Skupni znesek,,True,False,False,161.967,161.746,1,Skupni znesek,Skupni znesek,Skupni znesek,Skupni znesek,"[[34, 104, 134, 114, 109, 98, 2, 140, 109, 59, 118, 59, 104]]","[34, 104, 134, 114, 109, 98, 2, 140, 109, 59, 118, 59, 104]"
+candidate,Spanish,wide,Factura,,True,False,False,86.242,84.188,1,Factura,Factura,Factura,Factura,"[[13, 45, 49, 124, 134, 117, 45]]","[13, 45, 49, 124, 134, 117, 45]"
+candidate,Spanish,wide,Peña,,True,False,False,56.771,56.082,1,Peña,Peña,Peña,Peña,"[[30, 59, 2379, 45]]","[30, 59, 2379, 45]"
+candidate,Spanish,wide,Importe líquido,,True,False,False,174.122,173.862,1,Importe líquido,Importe líquido,Importe líquido,Importe líquido,"[[17, 108, 114, 111, 117, 124, 59, 2, 1140, 2333, 116, 134, 98, 55, 111]]","[17, 108, 114, 111, 117, 124, 59, 2, 1140, 2333, 116, 134, 98, 55, 111]"
+candidate,Swedish,wide,Faktura,,True,False,False,87.035,84.981,1,Faktura,Faktura,Faktura,Faktura,"[[13, 45, 104, 124, 134, 117, 45]]","[13, 45, 104, 124, 134, 117, 45]"
+candidate,Swedish,wide,Örebro,,True,False,False,82.771,81.445,1,Örebro,Örebro,Örebro,Örebro,"[[2065, 117, 59, 48, 117, 111]]","[2065, 117, 59, 48, 117, 111]"
+candidate,Swedish,wide,Belopp att betala,,False,False,False,195.026,193.687,1,Belopp att betala,Belopp att betala,Belopp att betala,Belopp att betala,"[[6, 59, 1140, 111, 114, 114, 2, 45, 124, 124, 2, 48, 59, 124, 45, 1140, 45]]","[6, 59, 1140, 111, 114, 114, 2, 45, 130, 2, 48, 59, 124, 45, 1140, 45]"
+candidate,French,NFD,Échéance,,False,False,False,109.239,108.381,1,Échéance,Échéance,E?che?ance,E?che?ance,"[[11, 1577, 49, 95, 59, 1577, 45, 109, 49, 59]]","[1917, 49, 95, 2256, 45, 109, 49, 59]"
+candidate,Greek,NFD,Μαΐου,,False,False,False,75.53,75.023,1,Μαΐου,Μαΐου,???????,???????,"[[2044, 209, 219, 1585, 1577, 2396, 230]]","[2044, 209, 2668, 2396, 230]"
+candidate,Romanian,NFD,Iași,,False,False,False,37.7,37.31,1,Iași,Iași,Ias?i,Ias?i,"[[17, 45, 118, 1777, 98]]","[17, 45, 2446, 98]"
+candidate,German,NFD,Fälliger,,False,False,False,82.849,80.795,1,Fälliger,Fälliger,Fa?lliger,Fa?lliger,"[[13, 45, 1585, 1140, 1140, 98, 93, 59, 117]]","[13, 2204, 1140, 1140, 98, 93, 59, 117]"
+candidate,Polish,NFD,Łódź,,False,False,False,54.782,53.846,1,Łódź,Łódź,?o?dz?,?o?dz?,"[[22, 111, 1577, 55, 140, 1577]]","[22, 2389, 55, 2547]"
+candidate,French,narrow,é,8,False,,False,13.728,13.728,1,é,é,e?,e?,"[[59, 1577]]",[2256]
+candidate,Romanian,narrow,ș,8,False,,False,11.258,11.258,1,ș,ș,s?,s?,"[[118, 1777]]",[2446]
+candidate,Greek,narrow,ΐ,6,False,,False,6.89,6.89,1,ΐ,ΐ,???,???,"[[219, 1585, 1577]]",[2668]
+candidate,French,narrow,"1 234,56 €",55,False,,False,118.118,124.618,3,"1
+234,
+56 €","1
+234,
+56 €","1
+234,
+56 €","1
+234,
+56 €","[[400], [401, 402, 403, 311], [404, 1141, 2, 360]]","[400, 1377, 401, 402, 403, 311, 404, 1141, 2, 360]"
+candidate,French,amount,"1 234,56 €",,True,True,False,124.618,124.618,1,"1 234,56 €","1 234,56 €","1?234,56 €","1?234,56 €","[[400, 1377, 401, 402, 403, 311, 404, 1141, 2, 360]]","[400, 1377, 401, 402, 403, 311, 404, 1141, 2, 360]"
+candidate,French,narrow,"Total 1 234,56 €",135,False,,False,183.248,186.342,2,"Total 1
+234,56 €","Total 1
+234,56 €","Total 1
+234,56 €","Total 1
+234,56 €","[[36, 111, 124, 45, 1140, 2, 400], [401, 402, 403, 311, 404, 1141, 2, 360]]","[36, 111, 124, 45, 1140, 2, 400, 1377, 401, 402, 403, 311, 404, 1141, 2, 360]"

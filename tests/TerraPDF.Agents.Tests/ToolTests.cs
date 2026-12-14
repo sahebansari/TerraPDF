@@ -21,7 +21,7 @@ public sealed class ToolTests : IDisposable
         AssetDirectory = assetDirectory,
     });
 
-    private static JsonElement Json(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Json(string json) => JsonElement.Parse(json);
 
     [Fact]
     public async Task CreatePdfWritesIntoOutputDirectory()

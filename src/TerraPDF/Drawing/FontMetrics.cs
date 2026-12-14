@@ -312,17 +312,17 @@ internal static class FontMetrics
     ];
 
     // Courier is monospaced: every glyph advances 600 units in all four variants.
-    private const int _courierWidth = 600;
+    internal const int CourierWidth = 600;
 
     // -- Public API -----------------------------------------------------------
 
     /// <summary>
     /// Returns the width table for a font variant, or <c>null</c> for Courier
-    /// (monospaced — constant <see cref="_courierWidth"/> units per glyph).
+    /// (monospaced — constant <see cref="CourierWidth"/> units per glyph).
     /// Oblique/italic Helvetica variants share the upright tables (identical
     /// advance widths in the Adobe AFMs).
     /// </summary>
-    private static int[]? WidthTable(PdfFontFamily family, bool bold, bool italic) =>
+    internal static int[]? WidthTable(PdfFontFamily family, bool bold, bool italic) =>
         family switch
         {
             PdfFontFamily.Courier => null,
@@ -346,7 +346,7 @@ internal static class FontMetrics
     /// (see <c>PdfPage.EscapeForPdfString</c>) and so are measured as <c>?</c>.
     /// </para>
     /// </summary>
-    internal static double MeasureWidth(string text, double fontSize,
+    internal static double MeasureWidth(ReadOnlySpan<char> text, double fontSize,
         PdfFontFamily family, bool bold, bool italic)
     {
         int[]? table = WidthTable(family, bold, italic);
@@ -356,7 +356,7 @@ internal static class FontMetrics
             int units;
             if (table is null)
             {
-                units = _courierWidth;
+                units = CourierWidth;
             }
             else if (WinAnsiEncoding.TryGetByte(c, out byte b))
             {
@@ -381,7 +381,7 @@ internal static class FontMetrics
     /// dispatches to the standard-14 AFM tables or a custom TrueType variant's own
     /// <c>hmtx</c> widths, whichever <paramref name="font"/> carries.
     /// </summary>
-    internal static double MeasureWidth(string text, double fontSize, ResolvedFont font, bool bold, bool italic) =>
+    internal static double MeasureWidth(ReadOnlySpan<char> text, double fontSize, ResolvedFont font, bool bold, bool italic) =>
         font.IsCustom
             ? font.Custom!.MeasureWidth(text, fontSize)
             : MeasureWidth(text, fontSize, font.StandardFamily, bold, italic);

@@ -110,6 +110,13 @@ public sealed class DevanagariReorderingTests
     }
 
     [Fact]
+    public void RephAndPrebaseMatraStayWithinTheirClusterBesideASurrogatePair()
+    {
+        var actual = DevanagariReordering.DecodeAndReorder("र्क्षि\U0001F642कि");
+        Assert.Equal([0x093F, 0x0915, 0x094D, 0x0937, 0x0930, 0x094D, 0x1F642, 0x093F, 0x0915], actual);
+    }
+
+    [Fact]
     public void RaAsSecondConsonantInAConjunctIsNotTreatedAsReph()
     {
         // क्र (क ् र): र is the *second* consonant of the chain (below-base/rakar

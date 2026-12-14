@@ -1,5 +1,6 @@
 using System.Globalization;
 using TerraPDF.Drawing;
+using TerraPDF.Drawing.TrueType;
 using TerraPDF.Helpers;
 
 namespace TerraPDF.Elements;
@@ -68,7 +69,9 @@ internal sealed class TextBlock : Element
         internal TextToken WithText(string text) =>
             this with { Text = text, Width = Measure(text, Format) };
 
-        private static double Measure(string text, TextFormat format) =>
+        internal double Measure(ReadOnlySpan<char> text) => Measure(text, Format);
+
+        private static double Measure(ReadOnlySpan<char> text, TextFormat format) =>
             FontMetrics.MeasureWidth(text, format.Style.Size ?? 12, format.Font,
                 format.Style.IsBold ?? false, format.Style.IsItalic ?? false);
     }
@@ -156,9 +159,9 @@ internal sealed class TextBlock : Element
     internal readonly record struct WrappedLine(List<TextToken> Tokens, bool IsLastInParagraph);
 
     /// <summary>
-    /// Greedily packs tokens into lines no wider than <paramref name="availableWidth"/>.
-    /// A single word wider than the line is broken at character boundaries so no
-    /// line ever exceeds the available width. Returns at least one (possibly empty) line.
+    /// Greedily packs tokens into lines. Oversized words break between text elements.
+    /// A single element wider than <paramref name="availableWidth"/> is kept on its own line.
+    /// Returns at least one (possibly empty) line.
     /// </summary>
     private static List<WrappedLine> BuildLines(List<TextToken> tokens, double availableWidth)
     {
@@ -202,17 +205,14 @@ internal sealed class TextBlock : Element
             }
 
             // The token now starts its line. If it alone is wider than the line,
-            // break it at character boundaries; the last fragment stays in
+            // break it between text elements; the last fragment stays in
             // `current` so following tokens can pack after it. Page-number
             // tokens are exempt: their text is a placeholder substituted at
             // draw time, so each fragment would redraw the full number.
             var placed = token;
             if (tw > availableWidth && !token.IsPageNumber && !token.IsTotalPages)
             {
-                var fragments = BreakOversizedToken(token, availableWidth);
-                for (int f = 0; f < fragments.Count - 1; f++)
-                    lines.Add(new WrappedLine([fragments[f]], IsLastInParagraph: false));
-                placed = fragments[^1];
+                placed = BreakOversizedToken(token, availableWidth, lines);
                 tw     = placed.Width;
             }
 
@@ -227,36 +227,176 @@ internal sealed class TextBlock : Element
     }
 
     /// <summary>
-    /// Splits a token wider than <paramref name="availableWidth"/> into fragments
-    /// that each fit, keeping surrogate pairs intact. Character advance widths are
-    /// additive (<see cref="FontMetrics.MeasureWidth(string, double, PdfFontFamily, bool, bool)"/> applies no kerning), so a
-    /// fragment's width equals the sum of its characters'. Every fragment carries
-    /// at least one character so layout always makes progress, even when the line
-    /// is narrower than a single glyph.
+    /// Appends complete lines for an oversized token and returns its last fragment
+    /// so following tokens can join it. Each text element stays intact.
     /// </summary>
-    private static List<TextToken> BreakOversizedToken(in TextToken token, double availableWidth)
+    private static TextToken BreakOversizedToken(in TextToken token, double availableWidth, List<WrappedLine> lines)
     {
-        var fragments = new List<TextToken>();
         string text = token.Text;
+        if (!token.Font.IsCustom && text.AsSpan().IndexOfAnyExceptInRange(' ', '~') < 0)
+            return BreakPrintableAscii(token, availableWidth, lines);
+
+        bool needsShaping = token.Font.IsCustom && CustomFontVariant.NeedsShaping(text);
+        var unshapedFont = needsShaping ? null : token.Font.Custom;
+        double fontSize = token.Style.Size ?? 12;
+        List<int>? shapedBoundaries = needsShaping ? [] : null;
+        int measuredStart = -1, measuredEnd = 0;
+        double elementWidth = 0;
         int start = 0;
-        while (start < text.Length)
+        while (true)
         {
             double w   = 0;
+            double exactWidth = 0;
             int    end = start;
+            int    elementCount = 0;
             while (end < text.Length)
             {
-                int next = end + (char.IsHighSurrogate(text[end]) && end + 1 < text.Length ? 2 : 1);
-                double cw = token.WithText(text[end..next]).Width;
-                if (end > start && w + cw > availableWidth)
+                double candidateExactWidth = exactWidth;
+                // The element that triggered a wrap starts the next fragment.
+                if (measuredStart != end)
+                {
+                    measuredStart = end;
+                    measuredEnd = end + TextElementLength(text.AsSpan(end));
+                    var element = text.AsSpan(end, measuredEnd - end);
+                    elementWidth = unshapedFont is null
+                        ? token.Measure(element)
+                        : unshapedFont.MeasureUnshapedElement(element, fontSize, ref candidateExactWidth);
+                }
+                else
+                {
+                    candidateExactWidth = elementWidth;
+                }
+                double candidateWidth = w + elementWidth;
+                if (end > start && candidateWidth > availableWidth)
                     break;
-                w   += cw;
-                end  = next;
+                w   = candidateWidth;
+                exactWidth = candidateExactWidth;
+                end = measuredEnd;
+                elementCount++;
+                shapedBoundaries?.Add(end);
+                if (w > availableWidth)
+                    break;
             }
-            fragments.Add(token.WithText(text[start..end]));
-            start = end;
+            var fragment = token;
+            if (start != 0 || end != text.Length)
+            {
+                string part = text[start..end];
+                // Single elements already have their exact width. When every
+                // element is one unshaped code unit, summation order is unchanged.
+                if (unshapedFont is not null)
+                    fragment = token with { Text = part, Width = exactWidth };
+                else if (elementCount == 1 || (!needsShaping && elementCount == part.Length))
+                    fragment = token with { Text = part, Width = w };
+                else
+                    fragment = token.WithText(part);
+            }
+            if (shapedBoundaries is { Count: > 1 } && fragment.Width > availableWidth)
+                fragment = FitShapedFragment(token, start, shapedBoundaries, availableWidth);
+            start += fragment.Text.Length;
+            if (start == text.Length)
+                return fragment;
+            lines.Add(new WrappedLine([fragment], IsLastInParagraph: false));
+            shapedBoundaries?.Clear();
         }
-        return fragments;
     }
+
+    private static TextToken BreakPrintableAscii(in TextToken token, double availableWidth, List<WrappedLine> lines)
+    {
+        string text = token.Text;
+        double fontSize = token.Style.Size ?? 12;
+        int[]? table = FontMetrics.WidthTable(token.Font.StandardFamily,
+            token.Style.IsBold ?? false, token.Style.IsItalic ?? false);
+        double width = 0;
+        int start = 0;
+        for (int i = 0; i < text.Length; i++)
+        {
+            int units = table is null ? FontMetrics.CourierWidth : table[text[i] - ' '];
+            double advance = (units != 0 ? units : 500) * fontSize / 1000.0;
+            double candidateWidth = width + advance;
+            if (i > start && (width > availableWidth || candidateWidth > availableWidth))
+            {
+                var fragment = token with { Text = text[start..i], Width = width };
+                lines.Add(new WrappedLine([fragment], IsLastInParagraph: false));
+                start = i;
+                candidateWidth = advance;
+            }
+            width = candidateWidth;
+        }
+        return start == 0 ? token : token with { Text = text[start..], Width = width };
+    }
+
+    // Element advances give a linear packing pass. Font ligatures can still
+    // affect the combined advance, so use measured prefixes when the fragment
+    // exceeds its estimate. Always keep at least the first whole element.
+    private static TextToken FitShapedFragment(in TextToken token, int start, List<int> boundaries, double availableWidth)
+    {
+        var best = token.WithText(token.Text[start..boundaries[0]]);
+        int left = 1;
+        int right = boundaries.Count - 2; // The full fragment already failed.
+        while (left <= right)
+        {
+            int middle = left + (right - left) / 2;
+            var candidate = token.WithText(token.Text[start..boundaries[middle]]);
+            if (candidate.Width <= availableWidth)
+            {
+                best = candidate;
+                left = middle + 1;
+            }
+            else
+            {
+                right = middle - 1;
+            }
+        }
+        return best;
+    }
+
+    private static int TextElementLength(ReadOnlySpan<char> text)
+    {
+        // Printable ASCII can start a combining sequence, but when followed by
+        // another printable ASCII character it is always its own text element.
+        if (text[0] is >= ' ' and <= '~' && (text.Length == 1 || text[1] is >= ' ' and <= '~'))
+            return 1;
+
+        int length = StringInfo.GetNextTextElementLength(text);
+        if (length < text.Length && text[..length].IndexOfAny('\u094D', '\u0C4D') >= 0)
+            length = ExtendConjunct(text, length);
+        return length;
+    }
+
+    // Supplement StringInfo's grapheme boundaries with the Indic conjunct rule
+    // (UAX #29 GB9c) for Devanagari and Telugu. The property values below come
+    // from Unicode 16 DerivedCoreProperties.txt. ZWNJ resets the conjunct.
+    private static int ExtendConjunct(ReadOnlySpan<char> text, int length)
+    {
+        bool hasConsonant = false;
+        bool hasLinker = false;
+        int i = 0;
+        while (length < text.Length)
+        {
+            while (i < length)
+            {
+                int c = CustomFontVariant.NextScalar(text, ref i);
+                i++;
+                if (c is '\u094D' or '\u0C4D')
+                {
+                    hasLinker |= hasConsonant;
+                }
+                else if (!hasConsonant || !IndicConjunctExtend.Contains(c))
+                {
+                    hasConsonant = IsConjunctConsonant(c);
+                    hasLinker = false;
+                }
+            }
+            if (!hasLinker || !IsConjunctConsonant(text[length]))
+                break;
+            length += StringInfo.GetNextTextElementLength(text[length..]);
+        }
+        return length;
+    }
+
+    private static bool IsConjunctConsonant(int c) => c is
+        >= '\u0915' and <= '\u0939' or >= '\u0958' and <= '\u095F' or >= '\u0978' and <= '\u097F' or
+        >= '\u0C15' and <= '\u0C28' or >= '\u0C2A' and <= '\u0C39' or >= '\u0C58' and <= '\u0C5A';
 
     /// <summary>
     /// True when the tokens need no wrapping, no hard break and no leading-whitespace skip,

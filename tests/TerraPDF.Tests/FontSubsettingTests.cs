@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using System.Text;
 using System.Text.RegularExpressions;
 using TerraPDF.Core;
@@ -41,6 +42,18 @@ public sealed class FontSubsettingTests
     // ---------------------------------------------------------------
     //  TrueTypeFont.BuildSubsetRawData
     // ---------------------------------------------------------------
+
+    [Fact]
+    public void SubsetHasTheRequiredSfntChecksum()
+    {
+        var font = TrueTypeFont.Parse(LatoRegularBytes);
+        byte[] subset = font.BuildSubsetRawData(new HashSet<ushort> { font.GetGlyphId('é') });
+
+        uint sum = 0;
+        for (int i = 0; i < subset.Length; i += 4)
+            sum += BinaryPrimitives.ReadUInt32BigEndian(subset.AsSpan(i, 4));
+        Assert.Equal(0xB1B0AFBAu, sum);
+    }
 
     [Fact]
     public void SubsetRoundTripsThroughParseAndShrinksSubstantially()
