@@ -1,13 +1,20 @@
 namespace TerraPDF.Drawing.TrueType;
 
 /// <summary>
+/// A glyph ready to draw: the source codepoint it stands for, how far it sits from the
+/// pen position and how its advance differs from the font's own, in font design units.
+/// </summary>
+internal readonly record struct PositionedGlyph(
+    ushort GlyphId, int Codepoint, int XOffset = 0, int YOffset = 0, int AdvanceAdjust = 0);
+
+/// <summary>
 /// Turns Telugu text into glyphs: splits it into syllables, puts each syllable into
 /// visual order and applies the font's <c>tel2</c> substitution features in the order
-/// the OpenType Indic shaping model defines. Every syllable is shaped on its own, so a
-/// run's width is the sum of its syllables' widths.
+/// the OpenType Indic shaping model defines, one syllable at a time. The positioning
+/// features then run across the whole run, since spacing can depend on the neighbouring
+/// syllable.
 /// <para>
-/// Glyph positioning (<c>GPOS</c>) is not applied. Fonts that only support the older
-/// <c>telu</c> script tag are not shaped.
+/// Fonts that only support the older <c>telu</c> script tag are not shaped.
 /// </para>
 /// </summary>
 internal sealed class TeluguShaper
@@ -32,19 +39,32 @@ internal sealed class TeluguShaper
 
     private static readonly string[] PresentationFeatures = ["pres", "abvs", "blws", "psts", "haln", "calt", "clig"];
 
+    private static readonly string[] PositioningFeatures = ["abvm", "blwm", "dist", "kern", "mark", "mkmk"];
+
     private readonly TrueTypeFont _font;
+    private readonly GlyphPositioning? _positioning;
+    private readonly int[] _positioningLookups;
     private readonly GlyphSubstitution _substitutions;
     private readonly (int[] Lookups, uint Mask)[] _stages;
 
-    private TeluguShaper(TrueTypeFont font, GlyphSubstitution substitutions, (int[], uint)[] stages)
+    private TeluguShaper(TrueTypeFont font, GlyphSubstitution substitutions, (int[], uint)[] stages,
+        GlyphPositioning? positioning)
     {
         _font          = font;
         _substitutions = substitutions;
         _stages        = stages;
+        _positioning   = positioning;
+
+        // Positioning features act together, in the font's lookup order.
+        var lookups = new SortedSet<int>();
+        foreach (string feature in PositioningFeatures)
+            lookups.UnionWith(positioning?.GetFeatureLookups(["tel2"], feature) ?? []);
+        _positioningLookups = [.. lookups];
     }
 
     /// <summary>Returns a shaper for <paramref name="font"/>, or <c>null</c> if it has no <c>tel2</c> features.</summary>
-    internal static TeluguShaper? TryCreate(TrueTypeFont font, GlyphSubstitution? substitutions)
+    internal static TeluguShaper? TryCreate(TrueTypeFont font, GlyphSubstitution? substitutions,
+        GlyphPositioning? positioning)
     {
         if (substitutions is null) return null;
 
@@ -61,7 +81,7 @@ internal sealed class TeluguShaper
             presentation.UnionWith(substitutions.GetFeatureLookups(["tel2"], feature));
         if (presentation.Count > 0) stages.Add(([.. presentation], Any));
 
-        return stages.Count == 0 ? null : new TeluguShaper(font, substitutions, [.. stages]);
+        return stages.Count == 0 ? null : new TeluguShaper(font, substitutions, [.. stages], positioning);
     }
 
     /// <summary>
@@ -83,15 +103,27 @@ internal sealed class TeluguShaper
 
     /// <summary>
     /// Shapes <paramref name="text"/>, a Telugu run as <see cref="RunEnd"/> defines it,
-    /// and appends each glyph with the source character it came from.
+    /// and appends each glyph with the source character it came from and its position.
     /// </summary>
-    internal void Shape(ReadOnlySpan<char> text, List<(ushort GlyphId, int Codepoint)> output)
+    internal void Shape(ReadOnlySpan<char> text, List<PositionedGlyph> output)
     {
+        var run = new List<ShapingGlyph>(text.Length);
         for (int start = 0; start < text.Length;)
         {
             int length = SyllableLength(text[start..]);
-            ShapeSyllable(text.Slice(start, length), output);
+            ShapeSyllable(text.Slice(start, length), start, run);
             start += length;
+        }
+
+        _positioning?.Position(run, _positioningLookups, _font.GetAdvanceWidth);
+
+        foreach (ShapingGlyph glyph in run)
+        {
+            // The two parts of the ai sign keep their own characters.
+            char source = text[glyph.Cluster];
+            if (source == '\u0C48' && glyph.Id == _font.GetGlyphId(0x0C46)) source = '\u0C46';
+            else if (source == '\u0C48' && glyph.Id == _font.GetGlyphId(0x0C56)) source = '\u0C56';
+            output.Add(new PositionedGlyph(glyph.Id, source, glyph.XOffset, glyph.YOffset, glyph.AdvanceAdjust));
         }
     }
 
@@ -149,7 +181,7 @@ internal sealed class TeluguShaper
     //  Shaping
     // --------------------------------------------------------------
 
-    private void ShapeSyllable(ReadOnlySpan<char> syllable, List<(ushort, int)> output)
+    private void ShapeSyllable(ReadOnlySpan<char> syllable, int start, List<ShapingGlyph> run)
     {
         var glyphs = new List<ShapingGlyph>(syllable.Length + 1);
         Reorder(syllable, glyphs);
@@ -158,13 +190,7 @@ internal sealed class TeluguShaper
             _substitutions.Apply(glyphs, lookups, mask);
 
         foreach (ShapingGlyph glyph in glyphs)
-        {
-            // The two parts of the ai sign keep their own characters.
-            char source = syllable[glyph.Cluster];
-            if (source == '\u0C48' && glyph.Id == _font.GetGlyphId(0x0C46)) source = '\u0C46';
-            else if (source == '\u0C48' && glyph.Id == _font.GetGlyphId(0x0C56)) source = '\u0C56';
-            output.Add((glyph.Id, source));
-        }
+            run.Add(glyph with { Cluster = start + glyph.Cluster, Mask = uint.MaxValue });
     }
 
     /// <summary>

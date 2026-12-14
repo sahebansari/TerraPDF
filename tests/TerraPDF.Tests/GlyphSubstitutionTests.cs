@@ -246,7 +246,7 @@ public sealed class GlyphSubstitutionTests
     public void CorruptTablesNeverThrow()
     {
         byte[] rule = Node(1, 7, 2, 2, 1, 9, 2, 0, 1, 1, 2);
-        byte[] table = GsubBytes(
+        byte[] table = LayoutBytes(
             Lookup(6, 0, Node(1, Coverage(1), 1, Node(1, rule))),
             AddHundred,
             LigatureLookup(IgnoreMarks, 50, 1, 2));
@@ -355,14 +355,14 @@ public sealed class GlyphSubstitutionTests
         return [.. glyphs.Select(g => (int)g.Id)];
     }
 
-    private static byte[] Words(params int[] words) =>
+    internal static byte[] Words(params int[] words) =>
         [.. words.SelectMany(w => new[] { (byte)(w >> 8), (byte)w })];
 
     /// <summary>
     /// Builds a table from 16-bit fields. An <see cref="int"/> is written as is; a byte
     /// array is a child table, written after the fields and referenced by its offset.
     /// </summary>
-    private static byte[] Node(params object[] fields)
+    internal static byte[] Node(params object[] fields)
     {
         var head = new List<int>();
         var children = new List<byte>();
@@ -382,10 +382,10 @@ public sealed class GlyphSubstitutionTests
         return [.. Words([.. head]), .. children];
     }
 
-    private static byte[] Coverage(params int[] glyphs) =>
+    internal static byte[] Coverage(params int[] glyphs) =>
         Node([1, glyphs.Length, .. glyphs.Cast<object>()]);
 
-    private static byte[] ClassDef(params (int Glyph, int Class)[] entries) =>
+    internal static byte[] ClassDef(params (int Glyph, int Class)[] entries) =>
         Words([2, entries.Length, .. entries.SelectMany(e => new[] { e.Glyph, e.Glyph, e.Class })]);
 
     private static byte[] Ligature(int output, params int[] rest) =>
@@ -397,13 +397,13 @@ public sealed class GlyphSubstitutionTests
     private static byte[] LigatureLookup(int flag, int output, int first, params int[] rest) =>
         Lookup(4, flag, LigatureSubtable(output, first, rest));
 
-    private static byte[] Lookup(int type, int flag, byte[] subtable, int? markSet = null) =>
+    internal static byte[] Lookup(int type, int flag, byte[] subtable, int? markSet = null) =>
         markSet is null ? Node(type, flag, 1, subtable) : Node(type, flag, 1, subtable, markSet.Value);
 
     private static object[] Tag(string tag) => [(tag[0] << 8) | tag[1], (tag[2] << 8) | tag[3]];
 
     /// <summary>A table with script "test", whose only feature "feat" lists every lookup.</summary>
-    private static byte[] GsubBytes(params byte[][] lookups)
+    internal static byte[] LayoutBytes(params byte[][] lookups)
     {
         byte[] langSys = Words(0, 0xFFFF, 1, 0);
         byte[] scripts = Node([1, .. Tag("test"), Node(langSys, 0)]);
@@ -420,10 +420,10 @@ public sealed class GlyphSubstitutionTests
         Gsub([lookup], definitions);
 
     private static GlyphSubstitution Gsub(byte[][] lookups, GlyphDefinitions definitions) =>
-        GlyphSubstitution.TryCreate(GsubBytes(lookups), 0, definitions)!;
+        GlyphSubstitution.TryCreate(LayoutBytes(lookups), 0, definitions)!;
 
     /// <summary>A version 1.2 <c>GDEF</c> classifying <paramref name="marks"/> as mark glyphs.</summary>
-    private static GlyphDefinitions Gdef(int[] marks, int[]? markSet = null, int attachClass2 = 0)
+    internal static GlyphDefinitions Gdef(int[] marks, int[]? markSet = null, int attachClass2 = 0)
     {
         byte[] classes = ClassDef([.. marks.Select(m => (m, 3))]);
         byte[] attachClasses = ClassDef([.. marks.Select(m => (m, m == attachClass2 ? 2 : 1))]);

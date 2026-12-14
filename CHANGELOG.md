@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Partial Telugu shaping for registered fonts with OpenType `tel2` features:
   syllable reordering and `GSUB` substitution, so conjuncts and vowel signs
   render joined. Each Telugu run carries its source text as `/ActualText` for
-  copy, paste and search. Glyph positioning is not applied yet.
+  copy, paste and search. `GPOS` spacing and mark placement are applied.
 
 ### Fixed
 

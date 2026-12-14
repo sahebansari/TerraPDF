@@ -118,10 +118,12 @@ intact on its own line and may overflow the column.
   thickening glyphs to approximate it.
 - **Partial Telugu shaping.** Text in a registered font with OpenType `tel2`
   features is split into syllables, reordered and shaped with the font's `GSUB`
-  rules, so conjuncts stack and vowel signs join their consonants. It is
-  automatic, pure C#, and needs no API call. Not yet covered:
-  - **Positioning**: `GPOS` is not applied, so some marks and spacing differ
-    from a full shaping engine.
+  rules, so conjuncts stack and vowel signs join their consonants. The font's
+  `GPOS` rules then adjust spacing and place marks. It is automatic, pure C#,
+  and needs no API call. Not covered:
+  - Cursive and mark-to-ligature attachment, and alternate or reverse chaining
+    substitution.
+  - Results have not been compared with a full shaping engine across fonts.
   - **Copy, paste and search** rely on the PDF reader honouring `/ActualText`.
     A reader that ignores it loses characters from shaped Telugu.
   - Fonts that only support the older `telu` script tag are not shaped.

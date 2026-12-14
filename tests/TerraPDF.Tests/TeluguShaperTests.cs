@@ -104,13 +104,46 @@ public sealed class TeluguShaperTests
         Assert.True(Font.MeasureWidth(text, 12) >= 0);
     }
 
-    [Fact]
-    public void WordWidthIsTheSumOfItsSyllableWidths()
+    [Theory]
+    [InlineData("నమస్కారం")]
+    [InlineData("ఆంధ్రప్రదేశ్")]
+    [InlineData("విద్యార్థి")]
+    [InlineData("స్త్రీలక్ష్మి")]
+    [InlineData("క్కృష్ణౌ")]
+    public void DrawnPenMovementMatchesTheMeasuredWidth(string word)
     {
-        string[] parts = ["న", "మ", "స్కా", "రం"];
-        double syllables = parts.Sum(s => Font.MeasureWidth(s, 12));
+        // Sum what the PDF does to the pen: glyph advances, less the TJ adjustments.
+        string pdf = Draw(word);
+        string shown = pdf[pdf.IndexOf(">> BDC\n", StringComparison.Ordinal)..pdf.IndexOf("EMC\n", StringComparison.Ordinal)];
+        double width = 0;
+        foreach (System.Text.RegularExpressions.Match operators in
+                 System.Text.RegularExpressions.Regex.Matches(shown, @"^(\[.*\] TJ|<[0-9A-F]*> Tj)$",
+                     System.Text.RegularExpressions.RegexOptions.Multiline))
+        {
+            foreach (System.Text.RegularExpressions.Match part in
+                     System.Text.RegularExpressions.Regex.Matches(operators.Value, @"<([0-9A-F]*)>|-?\d+(\.\d+)?"))
+            {
+                if (part.Value[0] != '<')
+                {
+                    width -= double.Parse(part.Value, System.Globalization.CultureInfo.InvariantCulture);
+                    continue;
+                }
+                foreach (string code in part.Groups[1].Value.Chunk(4).Select(c => new string(c)))
+                    width += Font.Font.GetAdvanceWidthInEm(Convert.ToUInt16(code, 16));
+            }
+        }
 
-        Assert.Equal(syllables, Font.MeasureWidth("నమస్కారం", 12), 6);
+        // Each TJ number is rounded to two decimals.
+        Assert.Equal(Font.MeasureWidth(word, 1000), width, 0.2);
+    }
+
+    [Fact]
+    public void PositioningMovesGlyphsInTheTeluguFont()
+    {
+        string[] words = ["నమస్కారం", "ఆంధ్రప్రదేశ్", "విద్యార్థి", "స్త్రీలక్ష్మి", "క్కృష్ణౌ"];
+
+        Assert.Contains(words.SelectMany(w => Font.ShapeGlyphs(w)),
+            g => g.XOffset != 0 || g.YOffset != 0 || g.AdvanceAdjust != 0);
     }
 
     [Fact]

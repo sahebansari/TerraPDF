@@ -76,6 +76,10 @@ internal sealed class GlyphDefinitions
         }
     }
 
+    /// <summary>True when <c>GDEF</c> classifies <paramref name="glyph"/> as a mark.</summary>
+    internal bool IsMark(ushort glyph) =>
+        _glyphClasses != 0 && OpenTypeLayout.ClassOf(_data, _glyphClasses, glyph) == MarkClass;
+
     private bool IsInMarkSet(ushort glyph, int set)
     {
         if (_markSets == 0 || set < 0 || set >= OpenTypeLayout.U16(_data, _markSets + 2)) return false;

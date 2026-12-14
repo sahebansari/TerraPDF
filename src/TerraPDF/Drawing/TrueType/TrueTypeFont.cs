@@ -99,7 +99,10 @@ internal sealed partial class TrueTypeFont
         Substitutions = tables.TryGetValue("GSUB", out var gsub)
             ? GlyphSubstitution.TryCreate(rawData, (int)gsub.Offset, definitions)
             : null;
-        Telugu = TeluguShaper.TryCreate(this, Substitutions);
+        var positioning = tables.TryGetValue("GPOS", out var gpos)
+            ? GlyphPositioning.TryCreate(rawData, (int)gpos.Offset, definitions)
+            : null;
+        Telugu = TeluguShaper.TryCreate(this, Substitutions, positioning);
     }
 
     /// <summary>
@@ -120,6 +123,11 @@ internal sealed partial class TrueTypeFont
         }
         return 0;
     }
+
+    /// <summary>Returns the advance width of <paramref name="glyphId"/> in font design units.</summary>
+    internal int GetAdvanceWidth(ushort glyphId) => _advanceWidths.Length == 0
+        ? 0
+        : _advanceWidths[Math.Min(glyphId, _advanceWidths.Length - 1)];
 
     /// <summary>Returns the advance width of <paramref name="glyphId"/> in 1000-unit glyph space.</summary>
     internal double GetAdvanceWidthInEm(ushort glyphId)

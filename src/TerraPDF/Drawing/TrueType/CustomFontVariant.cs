@@ -61,9 +61,11 @@ internal sealed class CustomFontVariant
             return total;
         }
 
-        foreach (var (gid, _) in ShapeGlyphs(text))
+        foreach (PositionedGlyph glyph in ShapeGlyphs(text))
         {
-            total += Font.GetAdvanceWidthInEm(gid) * fontSize / 1000.0;
+            total += Font.GetAdvanceWidthInEm(glyph.GlyphId) * fontSize / 1000.0;
+            if (glyph.AdvanceAdjust != 0)
+                total += glyph.AdvanceAdjust * fontSize / Font.UnitsPerEm;
         }
         return total;
     }
@@ -73,13 +75,16 @@ internal sealed class CustomFontVariant
     /// <see cref="TeluguShaper"/>; everything else is Devanagari-reordered and
     /// conjunct-substituted as before. Each glyph carries its source codepoint.
     /// </summary>
-    internal List<(ushort GlyphId, int Codepoint)> ShapeGlyphs(ReadOnlySpan<char> text)
+    internal List<PositionedGlyph> ShapeGlyphs(ReadOnlySpan<char> text)
     {
         TeluguShaper? telugu = Font.Telugu;
+        var glyphs = new List<PositionedGlyph>(text.Length);
         if (telugu is null || !HasTelugu(text))
-            return DevanagariConjuncts.MapToGlyphs(DevanagariReordering.DecodeAndReorder(text), Font);
+        {
+            AddUnpositioned(text, glyphs);
+            return glyphs;
+        }
 
-        var glyphs = new List<(ushort, int)>(text.Length);
         for (int start = 0; start < text.Length;)
         {
             int end = TeluguShaper.RunEnd(text, start, out bool isTelugu);
@@ -87,10 +92,16 @@ internal sealed class CustomFontVariant
             if (isTelugu)
                 telugu.Shape(run, glyphs);
             else
-                glyphs.AddRange(DevanagariConjuncts.MapToGlyphs(DevanagariReordering.DecodeAndReorder(run), Font));
+                AddUnpositioned(run, glyphs);
             start = end;
         }
         return glyphs;
+    }
+
+    private void AddUnpositioned(ReadOnlySpan<char> text, List<PositionedGlyph> glyphs)
+    {
+        foreach (var (gid, codepoint) in DevanagariConjuncts.MapToGlyphs(DevanagariReordering.DecodeAndReorder(text), Font))
+            glyphs.Add(new PositionedGlyph(gid, codepoint));
     }
 
     // Keep both sums in the same order as measuring the element and fragment
