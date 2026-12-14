@@ -68,6 +68,9 @@ internal sealed partial class TrueTypeFont
     /// <summary>The font's <c>GSUB</c> lookups, or <c>null</c> when it has no readable table.</summary>
     internal GlyphSubstitution? Substitutions { get; }
 
+    /// <summary>Telugu shaping, or <c>null</c> when the font has no <c>tel2</c> features.</summary>
+    internal TeluguShaper? Telugu { get; }
+
     private TrueTypeFont(
         byte[] rawData, int unitsPerEm, int numGlyphs,
         double ascent, double descent, double capHeight, double italicAngle,
@@ -96,6 +99,7 @@ internal sealed partial class TrueTypeFont
         Substitutions = tables.TryGetValue("GSUB", out var gsub)
             ? GlyphSubstitution.TryCreate(rawData, (int)gsub.Offset, definitions)
             : null;
+        Telugu = TeluguShaper.TryCreate(this, Substitutions);
     }
 
     /// <summary>

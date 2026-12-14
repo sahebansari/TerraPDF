@@ -67,7 +67,8 @@ Each registered variant is embedded as a `Type0`/`CIDFontType2` composite
 font with `Identity-H` encoding: text is addressed by glyph ID, not by a
 fixed 256-slot encoding, so any glyph the font contains can be shown —
 not just Windows-1252. A `ToUnicode` CMap is included so copy/paste and
-text extraction recover the correct Unicode text.
+text extraction recover the correct Unicode text. Shaped Telugu is currently an
+exception — see [Known limitations](#known-limitations).
 
 The font is embedded **once per document**, even when used across many
 pages or many times per page — a registered font used throughout a
@@ -89,9 +90,7 @@ elements within each styled span. This keeps surrogate pairs and combining
 marks attached to their bases. For Devanagari and Telugu, wrapping also keeps
 consonant–virama sequences together across extending marks and zero-width
 joiners. A single text element wider than the line is placed
-intact on its own line and may overflow the column. Telugu glyphs still use
-direct codepoint-to-glyph mapping, which can render conjuncts and vowel signs
-incorrectly.
+intact on its own line and may overflow the column.
 
 ---
 
@@ -116,7 +115,17 @@ incorrectly.
 - **No synthetic bold/italic.** If a style wasn't registered, TerraPDF
   falls back to the closest registered variant rather than skewing or
   thickening glyphs to approximate it.
-- **Partial OpenType shaping for Devanagari — no full GSUB/GPOS engine.**
+- **Partial Telugu shaping.** Text in a registered font with OpenType `tel2`
+  features is split into syllables, reordered and shaped with the font's `GSUB`
+  rules, so conjuncts stack and vowel signs join their consonants. It is
+  automatic, pure C#, and needs no API call. Not yet covered:
+  - **Positioning**: `GPOS` is not applied, so some marks and spacing differ
+    from a full shaping engine.
+  - **Copy, paste and search**: a glyph that stands for several characters is
+    recorded as only one of them, so text extracted from shaped Telugu loses
+    characters.
+  - Fonts that only support the older `telu` script tag are not shaped.
+- **Partial OpenType shaping for Devanagari.**
   Codepoints map through the font's `cmap` to a glyph ID as usual, but
   TerraPDF applies two pure-C# corrections automatically for any text drawn
   through a registered custom font (no dependency, no public API — this is
@@ -142,8 +151,6 @@ incorrectly.
     र (used by some fonts for other subjoined forms) — uses contextual GSUB
     lookups TerraPDF's reader doesn't parse, so those specific cases may
     still draw as separate glyphs.
-  - This is intentional: `src/TerraPDF` stays pure managed C# with no
-    native dependency and will never bundle a full shaping engine (no
-    GPOS mark positioning, no general Indic reordering beyond the ि
-    matra and reph cases above) — this is a scoped, font-data-driven
-    substitution, not a shaping engine.
+  - `src/TerraPDF` stays pure managed C# with no native dependency.
+    Devanagari has no GPOS mark positioning and no reordering beyond the ि
+    matra and reph cases above.

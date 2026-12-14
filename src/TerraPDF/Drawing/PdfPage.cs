@@ -158,15 +158,14 @@ internal sealed class PdfPage
 
     /// <summary>
     /// Appends <paramref name="text"/> as an Identity-H hex string token, e.g. <c>&lt;0003001A&gt;</c>.
-    /// Codepoints are decoded and Devanagari-reordered via <see cref="TrueType.DevanagariReordering.DecodeAndReorder"/>,
-    /// then mapped to glyphs (with conjunct-ligature substitution) via
-    /// <see cref="TrueType.DevanagariConjuncts.MapToGlyphs"/>, so glyph order here always
-    /// matches what <see cref="TrueType.CustomFontVariant.MeasureWidth"/> measured.
+    /// Text that needs shaping goes through <see cref="TrueType.CustomFontVariant.ShapeGlyphs"/>,
+    /// so glyph order here always matches what
+    /// <see cref="TrueType.CustomFontVariant.MeasureWidth"/> measured.
     /// </summary>
     private void AppendIdentityHHex(string text, TrueType.CustomFontVariant variant)
     {
         _ops.Append('<');
-        if (!TrueType.CustomFontVariant.NeedsShaping(text))
+        if (!variant.RequiresShaping(text))
         {
             // Fast path mirroring CustomFontVariant.MeasureWidth: one glyph per scalar.
             for (int i = 0; i < text.Length; i++)
@@ -177,8 +176,7 @@ internal sealed class PdfPage
         }
         else
         {
-            var codepoints = TrueType.DevanagariReordering.DecodeAndReorder(text);
-            foreach (var (gid, codepoint) in TrueType.DevanagariConjuncts.MapToGlyphs(codepoints, variant.Font))
+            foreach (var (gid, codepoint) in variant.ShapeGlyphs(text))
                 AppendGlyph(gid, codepoint);
         }
         _ops.Append('>');
