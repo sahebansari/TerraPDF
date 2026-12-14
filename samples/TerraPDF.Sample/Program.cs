@@ -14,7 +14,7 @@ string headerImg = Path.Combine(imgDir, "header_logo.png");
 string smallImg = Path.Combine(imgDir, "small_logo.jpg");
 string alphaImg = Path.Combine(imgDir, "alpha_badge.png");
 
-Console.WriteLine("TerraPDF Samples - generating twenty PDFs to Desktop...");
+Console.WriteLine("TerraPDF Samples - generating twenty-one PDFs to Desktop...");
 Console.WriteLine();
 
 SimpleReport.Generate(Path.Combine(sampleDir, "01_simple_report.pdf"));
@@ -40,6 +40,8 @@ FontSubsettingShowcase.Generate(Path.Combine(sampleDir, "17_font_subsetting_show
 CanvasMediaShowcase.Generate(Path.Combine(sampleDir, "18_canvas_media_showcase.pdf"), smallImg, headerImg, alphaImg);
 CanvasExtrasShowcase.Generate(Path.Combine(sampleDir, "19_canvas_extras_showcase.pdf"));
 HyderabadTrafficNewsletter.Generate(Path.Combine(sampleDir, "20_hyderabad_traffic_newsletter.pdf"),
+    Path.Combine(imgDir, "Fonts"));
+HyderabadTrafficNewsletterTelugu.Generate(Path.Combine(sampleDir, "21_hyderabad_traffic_newsletter_telugu.pdf"),
     Path.Combine(imgDir, "Fonts"));
 
 Console.WriteLine();
