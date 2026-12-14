@@ -65,6 +65,9 @@ internal sealed partial class TrueTypeFont
     // relevant features — never populated with partial/incorrect data.
     private readonly Dictionary<ushort, List<(ushort[] Tail, ushort Output)>> _devanagariLigatures;
 
+    /// <summary>The font's <c>GSUB</c> lookups, or <c>null</c> when it has no readable table.</summary>
+    internal GlyphSubstitution? Substitutions { get; }
+
     private TrueTypeFont(
         byte[] rawData, int unitsPerEm, int numGlyphs,
         double ascent, double descent, double capHeight, double italicAngle,
@@ -86,6 +89,13 @@ internal sealed partial class TrueTypeFont
         _devanagariLigatures = devanagariLigatures;
         _tables             = tables;
         _indexToLocFormat   = indexToLocFormat;
+
+        var definitions = tables.TryGetValue("GDEF", out var gdef)
+            ? GlyphDefinitions.Create(rawData, (int)gdef.Offset)
+            : GlyphDefinitions.Empty;
+        Substitutions = tables.TryGetValue("GSUB", out var gsub)
+            ? GlyphSubstitution.TryCreate(rawData, (int)gsub.Offset, definitions)
+            : null;
     }
 
     /// <summary>
