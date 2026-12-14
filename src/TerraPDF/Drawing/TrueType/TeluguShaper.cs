@@ -64,12 +64,26 @@ internal sealed class TeluguShaper
         return stages.Count == 0 ? null : new TeluguShaper(font, substitutions, [.. stages]);
     }
 
-    /// <summary>True for the characters this shaper takes: the Telugu block and the two joiners.</summary>
-    internal static bool IsTelugu(char c) => c is >= 'ఀ' and <= '౿' or Zwnj or Zwj;
+    /// <summary>
+    /// Returns where the run starting at <paramref name="start"/> ends. A Telugu run
+    /// (<paramref name="isTelugu"/>) starts with a Telugu character and takes the joiners
+    /// that follow; any other run extends to the next Telugu character.
+    /// </summary>
+    internal static int RunEnd(ReadOnlySpan<char> text, int start, out bool isTelugu)
+    {
+        isTelugu = IsInBlock(text[start]);
+        int end = start + 1;
+        while (end < text.Length &&
+               (isTelugu ? IsInBlock(text[end]) || text[end] is Zwnj or Zwj : !IsInBlock(text[end])))
+            end++;
+        return end;
+
+        static bool IsInBlock(char c) => c is >= '\u0C00' and <= '\u0C7F';
+    }
 
     /// <summary>
-    /// Shapes <paramref name="text"/>, which holds only characters <see cref="IsTelugu"/>
-    /// accepts, and appends each glyph with the source character it came from.
+    /// Shapes <paramref name="text"/>, a Telugu run as <see cref="RunEnd"/> defines it,
+    /// and appends each glyph with the source character it came from.
     /// </summary>
     internal void Shape(ReadOnlySpan<char> text, List<(ushort GlyphId, int Codepoint)> output)
     {
@@ -144,7 +158,13 @@ internal sealed class TeluguShaper
             _substitutions.Apply(glyphs, lookups, mask);
 
         foreach (ShapingGlyph glyph in glyphs)
-            output.Add((glyph.Id, syllable[glyph.Cluster]));
+        {
+            // The two parts of the ai sign keep their own characters.
+            char source = syllable[glyph.Cluster];
+            if (source == '\u0C48' && glyph.Id == _font.GetGlyphId(0x0C46)) source = '\u0C46';
+            else if (source == '\u0C48' && glyph.Id == _font.GetGlyphId(0x0C56)) source = '\u0C56';
+            output.Add((glyph.Id, source));
+        }
     }
 
     /// <summary>

@@ -67,8 +67,9 @@ Each registered variant is embedded as a `Type0`/`CIDFontType2` composite
 font with `Identity-H` encoding: text is addressed by glyph ID, not by a
 fixed 256-slot encoding, so any glyph the font contains can be shown —
 not just Windows-1252. A `ToUnicode` CMap is included so copy/paste and
-text extraction recover the correct Unicode text. Shaped Telugu is currently an
-exception — see [Known limitations](#known-limitations).
+text extraction recover the correct Unicode text. For shaped Telugu, where one
+glyph can stand for several characters, each Telugu run also carries its source
+text as `/ActualText`.
 
 The font is embedded **once per document**, even when used across many
 pages or many times per page — a registered font used throughout a
@@ -121,9 +122,8 @@ intact on its own line and may overflow the column.
   automatic, pure C#, and needs no API call. Not yet covered:
   - **Positioning**: `GPOS` is not applied, so some marks and spacing differ
     from a full shaping engine.
-  - **Copy, paste and search**: a glyph that stands for several characters is
-    recorded as only one of them, so text extracted from shaped Telugu loses
-    characters.
+  - **Copy, paste and search** rely on the PDF reader honouring `/ActualText`.
+    A reader that ignores it loses characters from shaped Telugu.
   - Fonts that only support the older `telu` script tag are not shaped.
 - **Partial OpenType shaping for Devanagari.**
   Codepoints map through the font's `cmap` to a glyph ID as usual, but

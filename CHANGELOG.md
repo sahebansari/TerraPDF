@@ -12,8 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Partial Telugu shaping for registered fonts with OpenType `tel2` features:
   syllable reordering and `GSUB` substitution, so conjuncts and vowel signs
-  render joined. Glyph positioning is not applied yet, and text extracted from
-  shaped Telugu currently loses characters.
+  render joined. Each Telugu run carries its source text as `/ActualText` for
+  copy, paste and search. Glyph positioning is not applied yet.
 
 ### Fixed
 

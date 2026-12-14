@@ -81,8 +81,7 @@ internal sealed class PdfPage
     {
         string fontAlias = GetOrAddCustomFontAlias(variant);
         EmitFontColorAndPosition(fontAlias, fontSize, color, x, y);
-        AppendIdentityHHex(text, variant);
-        _ops.Append(" Tj\n");
+        ShowIdentityH(text, variant);
     }
 
     /// <summary>Shows text at a baseline rotated clockwise in the caller's top-left coordinate system.</summary>
@@ -116,8 +115,7 @@ internal sealed class PdfPage
         double pdfY = Math.Round(Height - y, 2);
         _ops.Append(CultureInfo.InvariantCulture,
             $"{M(cos)} {M(-sin)} {M(sin)} {M(cos)} {PdfReal.F2(pdfX)} {PdfReal.F2(pdfY)} Tm\n");
-        AppendIdentityHHex(text, variant);
-        _ops.Append(" Tj\n");
+        ShowIdentityH(text, variant);
     }
 
     /// <summary>
@@ -153,6 +151,41 @@ internal sealed class PdfPage
             _ops.Append(CultureInfo.InvariantCulture, $"/{fontAlias} {PdfReal.F2(fontSize)} Tf\n");
             _textFontAlias = fontAlias;
             _textFontSize = fontSize;
+        }
+    }
+
+    /// <summary>
+    /// Shows <paramref name="text"/> with <c>Tj</c>. A shaped Telugu glyph can stand for
+    /// several characters, or sit out of reading order, so each Telugu run is wrapped in
+    /// a marked-content span whose <c>/ActualText</c> (PDF §14.9.4) holds the source text
+    /// for copy, paste and search.
+    /// </summary>
+    private void ShowIdentityH(string text, TrueType.CustomFontVariant variant)
+    {
+        if (variant.Font.Telugu is null || !TrueType.CustomFontVariant.HasTelugu(text))
+        {
+            AppendIdentityHHex(text, variant);
+            _ops.Append(" Tj\n");
+            return;
+        }
+
+        for (int start = 0; start < text.Length;)
+        {
+            int end = TrueType.TeluguShaper.RunEnd(text, start, out bool isTelugu);
+            string run = text[start..end];
+            if (isTelugu)
+            {
+                // A UTF-16BE text string, marked by its byte-order mark.
+                _ops.Append("/Span << /ActualText <FEFF");
+                foreach (char c in run)
+                    _ops.Append(CultureInfo.InvariantCulture, $"{(int)c:X4}");
+                _ops.Append("> >> BDC\n");
+            }
+            AppendIdentityHHex(run, variant);
+            _ops.Append(" Tj\n");
+            if (isTelugu)
+                _ops.Append("EMC\n");
+            start = end;
         }
     }
 

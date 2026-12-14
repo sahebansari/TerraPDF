@@ -82,10 +82,7 @@ internal sealed class CustomFontVariant
         var glyphs = new List<(ushort, int)>(text.Length);
         for (int start = 0; start < text.Length;)
         {
-            bool isTelugu = TeluguShaper.IsTelugu(text[start]);
-            int end = start + 1;
-            while (end < text.Length && TeluguShaper.IsTelugu(text[end]) == isTelugu) end++;
-
+            int end = TeluguShaper.RunEnd(text, start, out bool isTelugu);
             ReadOnlySpan<char> run = text[start..end];
             if (isTelugu)
                 telugu.Shape(run, glyphs);
@@ -124,7 +121,7 @@ internal sealed class CustomFontVariant
     internal bool RequiresShaping(ReadOnlySpan<char> text) =>
         NeedsShaping(text) || (Font.Telugu is not null && HasTelugu(text));
 
-    private static bool HasTelugu(ReadOnlySpan<char> text) => text.IndexOfAnyInRange('\u0C00', '\u0C7F') >= 0;
+    internal static bool HasTelugu(ReadOnlySpan<char> text) => text.IndexOfAnyInRange('\u0C00', '\u0C7F') >= 0;
 
     /// <summary>
     /// Returns the Unicode scalar at <paramref name="i"/>, decoding a surrogate pair the same

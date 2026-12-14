@@ -1,3 +1,4 @@
+using System.Text;
 using TerraPDF.Core;
 using TerraPDF.Drawing;
 using TerraPDF.Helpers;
@@ -115,12 +116,35 @@ public sealed class TeluguShaperTests
     [Fact]
     public void DrawnPdfUsesTheShapedGlyph()
     {
-        byte[] pdf = Document.Create(document => document.Page(page =>
+        Assert.Contains("<00D2> Tj", Draw("క్షి"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ShapedTextCarriesItsSourceAsActualText()
+    {
+        Assert.Contains("/Span << /ActualText <FEFF0C150C4D0C370C3F> >> BDC\n<00D2> Tj\nEMC\n",
+            Draw("క్షి"), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("క్షి", "క్షి")]
+    [InlineData("abc-క్షి-def", "క్షి")]
+    [InlineData("క్\u200Cష,స్త్రీ", "క్\u200Cష|స్త్రీ")]
+    [InlineData("abc", "")]
+    public void ActualTextCoversExactlyTheTeluguRuns(string text, string runs)
+    {
+        string pdf = Draw(text);
+        var spans = System.Text.RegularExpressions.Regex.Matches(pdf, "/ActualText <FEFF([0-9A-F]*)>");
+
+        Assert.Equal(runs, string.Join('|', spans.Select(match => Encoding.BigEndianUnicode.GetString(
+            Convert.FromHexString(match.Groups[1].Value)))));
+        Assert.Equal(spans.Count, System.Text.RegularExpressions.Regex.Count(pdf, "\nEMC\n"));
+    }
+
+    private static string Draw(string text) => PdfTestUtils.InflatedText(
+        Document.Create(document => document.Page(page =>
         {
             page.DefaultTextStyle(style => style.FontFamily(Family));
-            page.Content().Text("క్షి");
-        })).PublishPdf();
-
-        Assert.Contains("<00D2> Tj", PdfTestUtils.InflatedText(pdf), StringComparison.Ordinal);
-    }
+            page.Content().Text(text);
+        })).PublishPdf());
 }
