@@ -18,7 +18,7 @@ targeting .NET 8, 9, and 10. It also ships AI-agent tooling on top of it.
 | `src/TerraPDF.Mcp/` | MCP server (dotnet tool) hosting the agent tools and the C# guide |
 | `skills/terrapdf/` | Agent Skill for coding assistants: rules, API reference, recipes, troubleshooting |
 | `tests/` | xUnit v3 suites for the library and the agent tools |
-| `samples/TerraPDF.Sample/` | Nineteen runnable sample documents |
+| `samples/TerraPDF.Sample/` | Twenty runnable sample documents |
 | `docs/` | User documentation, one guide per feature |
 
 ## Build and test
