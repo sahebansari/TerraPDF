@@ -51,7 +51,7 @@ internal sealed class CustomFontVariant
         // Fast path: without ि (U+093F) or a virama (U+094D) there is nothing to reorder
         // and no conjunct to form, so each scalar maps straight to its glyph. Same glyphs,
         // same summation order as the general path, without its per-call list allocations.
-        if (!NeedsShaping(text))
+        if (!RequiresShaping(text))
         {
             for (int i = 0; i < text.Length; i++)
             {
@@ -61,12 +61,47 @@ internal sealed class CustomFontVariant
             return total;
         }
 
-        var codepoints = DevanagariReordering.DecodeAndReorder(text);
-        foreach (var (gid, _) in DevanagariConjuncts.MapToGlyphs(codepoints, Font))
+        foreach (PositionedGlyph glyph in ShapeGlyphs(text))
         {
-            total += Font.GetAdvanceWidthInEm(gid) * fontSize / 1000.0;
+            total += Font.GetAdvanceWidthInEm(glyph.GlyphId) * fontSize / 1000.0;
+            if (glyph.AdvanceAdjust != 0)
+                total += glyph.AdvanceAdjust * fontSize / Font.UnitsPerEm;
         }
         return total;
+    }
+
+    /// <summary>
+    /// Shapes text for which <see cref="RequiresShaping"/> is true. Telugu runs go to
+    /// <see cref="TeluguShaper"/>; everything else is Devanagari-reordered and
+    /// conjunct-substituted as before. Each glyph carries its source codepoint.
+    /// </summary>
+    internal List<PositionedGlyph> ShapeGlyphs(ReadOnlySpan<char> text)
+    {
+        TeluguShaper? telugu = Font.Telugu;
+        var glyphs = new List<PositionedGlyph>(text.Length);
+        if (telugu is null || !HasTelugu(text))
+        {
+            AddUnpositioned(text, glyphs);
+            return glyphs;
+        }
+
+        for (int start = 0; start < text.Length;)
+        {
+            int end = TeluguShaper.RunEnd(text, start, out bool isTelugu);
+            ReadOnlySpan<char> run = text[start..end];
+            if (isTelugu)
+                telugu.Shape(run, glyphs);
+            else
+                AddUnpositioned(run, glyphs);
+            start = end;
+        }
+        return glyphs;
+    }
+
+    private void AddUnpositioned(ReadOnlySpan<char> text, List<PositionedGlyph> glyphs)
+    {
+        foreach (var (gid, codepoint) in DevanagariConjuncts.MapToGlyphs(DevanagariReordering.DecodeAndReorder(text), Font))
+            glyphs.Add(new PositionedGlyph(gid, codepoint));
     }
 
     // Keep both sums in the same order as measuring the element and fragment
@@ -92,6 +127,12 @@ internal sealed class CustomFontVariant
     /// scalar maps directly to one glyph.
     /// </summary>
     internal static bool NeedsShaping(ReadOnlySpan<char> text) => text.IndexOfAny('\u093F', '\u094D') >= 0;
+
+    /// <summary>True when this font cannot draw <paramref name="text"/> one glyph per scalar.</summary>
+    internal bool RequiresShaping(ReadOnlySpan<char> text) =>
+        NeedsShaping(text) || (Font.Telugu is not null && HasTelugu(text));
+
+    internal static bool HasTelugu(ReadOnlySpan<char> text) => text.IndexOfAnyInRange('\u0C00', '\u0C7F') >= 0;
 
     /// <summary>
     /// Returns the Unicode scalar at <paramref name="i"/>, decoding a surrogate pair the same

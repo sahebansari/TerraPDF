@@ -81,8 +81,7 @@ internal sealed class PdfPage
     {
         string fontAlias = GetOrAddCustomFontAlias(variant);
         EmitFontColorAndPosition(fontAlias, fontSize, color, x, y);
-        AppendIdentityHHex(text, variant);
-        _ops.Append(" Tj\n");
+        ShowIdentityH(text, variant);
     }
 
     /// <summary>Shows text at a baseline rotated clockwise in the caller's top-left coordinate system.</summary>
@@ -116,8 +115,7 @@ internal sealed class PdfPage
         double pdfY = Math.Round(Height - y, 2);
         _ops.Append(CultureInfo.InvariantCulture,
             $"{M(cos)} {M(-sin)} {M(sin)} {M(cos)} {PdfReal.F2(pdfX)} {PdfReal.F2(pdfY)} Tm\n");
-        AppendIdentityHHex(text, variant);
-        _ops.Append(" Tj\n");
+        ShowIdentityH(text, variant);
     }
 
     /// <summary>
@@ -157,38 +155,149 @@ internal sealed class PdfPage
     }
 
     /// <summary>
-    /// Appends <paramref name="text"/> as an Identity-H hex string token, e.g. <c>&lt;0003001A&gt;</c>.
-    /// Codepoints are decoded and Devanagari-reordered via <see cref="TrueType.DevanagariReordering.DecodeAndReorder"/>,
-    /// then mapped to glyphs (with conjunct-ligature substitution) via
-    /// <see cref="TrueType.DevanagariConjuncts.MapToGlyphs"/>, so glyph order here always
-    /// matches what <see cref="TrueType.CustomFontVariant.MeasureWidth"/> measured.
+    /// Shows <paramref name="text"/> with <c>Tj</c>. A shaped Telugu glyph can stand for
+    /// several characters, or sit out of reading order, so each Telugu run is wrapped in
+    /// a marked-content span whose <c>/ActualText</c> (PDF §14.9.4) holds the source text
+    /// for copy, paste and search.
     /// </summary>
-    private void AppendIdentityHHex(string text, TrueType.CustomFontVariant variant)
+    private void ShowIdentityH(string text, TrueType.CustomFontVariant variant)
     {
-        _ops.Append('<');
-        if (!TrueType.CustomFontVariant.NeedsShaping(text))
+        if (variant.Font.Telugu is null || !TrueType.CustomFontVariant.HasTelugu(text))
+        {
+            ShowGlyphs(text, variant);
+            return;
+        }
+
+        for (int start = 0; start < text.Length;)
+        {
+            int end = TrueType.TeluguShaper.RunEnd(text, start, out bool isTelugu);
+            string run = text[start..end];
+            if (isTelugu)
+            {
+                // A UTF-16BE text string, marked by its byte-order mark.
+                _ops.Append("/Span << /ActualText <FEFF");
+                foreach (char c in run)
+                    _ops.Append(CultureInfo.InvariantCulture, $"{(int)c:X4}");
+                _ops.Append("> >> BDC\n");
+            }
+            ShowGlyphs(run, variant);
+            if (isTelugu)
+                _ops.Append("EMC\n");
+            start = end;
+        }
+    }
+
+    /// <summary>
+    /// Writes the operators that show <paramref name="text"/> as Identity-H glyph codes.
+    /// Text that needs shaping goes through <see cref="TrueType.CustomFontVariant.ShapeGlyphs"/>,
+    /// so glyph order here always matches what
+    /// <see cref="TrueType.CustomFontVariant.MeasureWidth"/> measured. Unpositioned glyphs
+    /// are one <c>Tj</c>; positioned ones use <c>TJ</c> for horizontal movement and
+    /// <c>Ts</c> for vertical.
+    /// </summary>
+    private void ShowGlyphs(string text, TrueType.CustomFontVariant variant)
+    {
+        if (!variant.RequiresShaping(text))
         {
             // Fast path mirroring CustomFontVariant.MeasureWidth: one glyph per scalar.
+            _ops.Append('<');
             for (int i = 0; i < text.Length; i++)
             {
                 int codepoint = TrueType.CustomFontVariant.NextScalar(text, ref i);
-                AppendGlyph(variant.Font.GetGlyphId(codepoint), codepoint);
+                AppendGlyph(variant, variant.Font.GetGlyphId(codepoint), codepoint);
             }
+            _ops.Append("> Tj\n");
+            return;
         }
-        else
-        {
-            var codepoints = TrueType.DevanagariReordering.DecodeAndReorder(text);
-            foreach (var (gid, codepoint) in TrueType.DevanagariConjuncts.MapToGlyphs(codepoints, variant.Font))
-                AppendGlyph(gid, codepoint);
-        }
-        _ops.Append('>');
 
-        void AppendGlyph(ushort gid, int codepoint)
+        List<TrueType.PositionedGlyph> glyphs = variant.ShapeGlyphs(text);
+        if (glyphs.TrueForAll(g => g.XOffset == 0 && g.YOffset == 0 && g.AdvanceAdjust == 0))
         {
-            RecordCustomGlyphUsage(variant, gid, codepoint);
-            _ops.Append(HexDigits[gid >> 12]).Append(HexDigits[(gid >> 8) & 0xF])
-                .Append(HexDigits[(gid >> 4) & 0xF]).Append(HexDigits[gid & 0xF]);
+            _ops.Append('<');
+            foreach (TrueType.PositionedGlyph glyph in glyphs)
+                AppendGlyph(variant, glyph.GlyphId, glyph.Codepoint);
+            _ops.Append("> Tj\n");
+            return;
         }
+
+        ShowPositionedGlyphs(glyphs, variant);
+    }
+
+    internal void ShowPositionedGlyphs(List<TrueType.PositionedGlyph> glyphs, TrueType.CustomFontVariant variant)
+    {
+        double unitsPerEm = variant.Font.UnitsPerEm;
+        double pending = 0;   // movement not yet written, in TJ units (positive moves left)
+        int rise = 0;         // current text rise, in design units
+        bool arrayOpen = false, stringOpen = false;
+
+        foreach (TrueType.PositionedGlyph glyph in glyphs)
+        {
+            if (glyph.YOffset != rise)
+            {
+                CloseArray();
+                rise = glyph.YOffset;
+                // Ts is in unscaled text space units, so it includes the font size.
+                _ops.Append(CultureInfo.InvariantCulture,
+                    $"{PdfReal.F2(rise * _textFontSize / unitsPerEm)} Ts\n");
+            }
+
+            pending -= glyph.XOffset * 1000.0 / unitsPerEm;
+            if (!arrayOpen)
+            {
+                _ops.Append('[');
+                arrayOpen = true;
+            }
+            if (pending != 0)
+            {
+                CloseString();
+                _ops.Append(PdfReal.F2(pending));
+                pending = 0;
+            }
+            if (!stringOpen)
+            {
+                _ops.Append('<');
+                stringOpen = true;
+            }
+            AppendGlyph(variant, glyph.GlyphId, glyph.Codepoint);
+
+            // Undo the offset, then apply any change to the glyph's advance.
+            pending += (glyph.XOffset - glyph.AdvanceAdjust) * 1000.0 / unitsPerEm;
+        }
+
+        // Movement left over keeps the pen where the measured width says it is.
+        if (pending != 0 && arrayOpen)
+        {
+            CloseString();
+            _ops.Append(PdfReal.F2(pending));
+        }
+        else if (pending != 0)
+        {
+            _ops.Append('[').Append(PdfReal.F2(pending));
+            arrayOpen = true;
+        }
+        CloseArray();
+        if (rise != 0) _ops.Append("0 Ts\n");
+
+        void CloseString()
+        {
+            if (stringOpen) _ops.Append('>');
+            stringOpen = false;
+        }
+
+        void CloseArray()
+        {
+            if (!arrayOpen) return;
+            CloseString();
+            _ops.Append("] TJ\n");
+            arrayOpen = false;
+        }
+    }
+
+    private void AppendGlyph(TrueType.CustomFontVariant variant, ushort gid, int codepoint)
+    {
+        RecordCustomGlyphUsage(variant, gid, codepoint);
+        _ops.Append(HexDigits[gid >> 12]).Append(HexDigits[(gid >> 8) & 0xF])
+            .Append(HexDigits[(gid >> 4) & 0xF]).Append(HexDigits[gid & 0xF]);
     }
 
     private const string HexDigits = "0123456789ABCDEF";

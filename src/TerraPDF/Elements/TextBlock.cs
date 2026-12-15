@@ -236,7 +236,7 @@ internal sealed class TextBlock : Element
         if (!token.Font.IsCustom && text.AsSpan().IndexOfAnyExceptInRange(' ', '~') < 0)
             return BreakPrintableAscii(token, availableWidth, lines);
 
-        bool needsShaping = token.Font.IsCustom && CustomFontVariant.NeedsShaping(text);
+        bool needsShaping = token.Font.Custom?.RequiresShaping(text) ?? false;
         var unshapedFont = needsShaping ? null : token.Font.Custom;
         double fontSize = token.Style.Size ?? 12;
         List<int>? shapedBoundaries = needsShaping ? [] : null;

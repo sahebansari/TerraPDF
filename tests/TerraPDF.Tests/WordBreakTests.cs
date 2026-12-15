@@ -126,11 +126,11 @@ public sealed class WordBreakTests
     [Fact]
     public void WrappedUnshapedFragmentRetainsItsExactScalarAdvance()
     {
-        const double fontSize = 12.3;
-        const string cluster = "క్షి";
+        const double fontSize = 10.5;
+        const string cluster = "कां";
         string firstLine = string.Concat(Enumerable.Repeat(cluster, 5));
-        var style = new TextStyle().FontFamily(TeluguFont).FontSize(fontSize);
-        var font = PdfFonts.ResolveFont(TeluguFont, false, false).Custom!;
+        var style = new TextStyle().FontFamily(DevanagariFont).FontSize(fontSize);
+        var font = PdfFonts.ResolveFont(DevanagariFont, false, false).Custom!;
         double exactWidth = font.MeasureWidth(firstLine, fontSize);
         double clusterWidth = font.MeasureWidth(cluster, fontSize);
         Assert.NotEqual(exactWidth, clusterWidth + clusterWidth + clusterWidth + clusterWidth + clusterWidth);

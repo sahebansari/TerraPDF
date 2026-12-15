@@ -65,6 +65,12 @@ internal sealed partial class TrueTypeFont
     // relevant features — never populated with partial/incorrect data.
     private readonly Dictionary<ushort, List<(ushort[] Tail, ushort Output)>> _devanagariLigatures;
 
+    /// <summary>The font's <c>GSUB</c> lookups, or <c>null</c> when it has no readable table.</summary>
+    internal GlyphSubstitution? Substitutions { get; }
+
+    /// <summary>Telugu shaping, or <c>null</c> when the font has no <c>tel2</c> features.</summary>
+    internal TeluguShaper? Telugu { get; }
+
     private TrueTypeFont(
         byte[] rawData, int unitsPerEm, int numGlyphs,
         double ascent, double descent, double capHeight, double italicAngle,
@@ -86,6 +92,17 @@ internal sealed partial class TrueTypeFont
         _devanagariLigatures = devanagariLigatures;
         _tables             = tables;
         _indexToLocFormat   = indexToLocFormat;
+
+        var definitions = tables.TryGetValue("GDEF", out var gdef)
+            ? GlyphDefinitions.Create(rawData, (int)gdef.Offset)
+            : GlyphDefinitions.Empty;
+        Substitutions = tables.TryGetValue("GSUB", out var gsub)
+            ? GlyphSubstitution.TryCreate(rawData, (int)gsub.Offset, definitions)
+            : null;
+        var positioning = tables.TryGetValue("GPOS", out var gpos)
+            ? GlyphPositioning.TryCreate(rawData, (int)gpos.Offset, definitions)
+            : null;
+        Telugu = TeluguShaper.TryCreate(this, Substitutions, positioning);
     }
 
     /// <summary>
@@ -106,6 +123,11 @@ internal sealed partial class TrueTypeFont
         }
         return 0;
     }
+
+    /// <summary>Returns the advance width of <paramref name="glyphId"/> in font design units.</summary>
+    internal int GetAdvanceWidth(ushort glyphId) => _advanceWidths.Length == 0
+        ? 0
+        : _advanceWidths[Math.Min(glyphId, _advanceWidths.Length - 1)];
 
     /// <summary>Returns the advance width of <paramref name="glyphId"/> in 1000-unit glyph space.</summary>
     internal double GetAdvanceWidthInEm(ushort glyphId)
