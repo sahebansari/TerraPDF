@@ -14,8 +14,9 @@
 > **Highlights:** Custom font embedding — `FontFamily.Register(...)` loads a TrueType font
 (brand typefaces, or scripts beyond WinAnsiEncoding like Cyrillic and Greek) and uses it via the
 same `TextStyle.FontFamily(...)` API as the built-in families — including automatic, pure-C#
-Devanagari-aware rendering (conjunct ligatures, reph, and below-base 'ra' forms, no native
-shaping engine) and automatic glyph subsetting, so only the glyphs a document actually uses are
+Devanagari-aware rendering (conjunct ligatures, reph, and below-base 'ra' forms), partial Telugu
+shaping (syllable reordering, GSUB substitution, GPOS mark placement), no native
+shaping engine, and automatic glyph subsetting, so only the glyphs a document actually uses are
 embedded. See [Custom Fonts](https://github.com/sahebansari/TerraPDF/blob/master/docs/custom-fonts.md).
 >
 > Also: Code128 barcodes and QR codes (ISO/IEC 18004, versions 1-40, all four error correction levels) via `container.Barcode(...)` and `container.QrCode(...)` — rendered as vector-filled rectangles, no raster image pipeline, placeable anywhere a `Column`, `Row`, or `Table` cell can go. The vector canvas (`container.Canvas(...)`) supports positioned and clipped images, rotated text, arcs and pie sectors, dashed strokes on every shape and path, linear and radial gradient fills, clickable links and bookmarks, QR codes, and constant-alpha transparency. TerraPDF also multi-targets **.NET 10 (LTS)** alongside .NET 8 and 9.

@@ -100,7 +100,7 @@ decorators (chain) → exactly one element (ends the chain).**
    `page.Size(210, 297, Unit.Millimetre)`.
 6. **Row items:** `row.RelativeItem(weight)`, `row.ConstantItem(points)`, and
    `row.AutoItem()`. `Item()` exists only on `Column`.
-7. **Standard fonts are Latin-only (WinAnsi).** Cyrillic, Greek, Devanagari,
+7. **Standard fonts are Latin-only (WinAnsi).** Cyrillic, Greek, Devanagari, Telugu,
    CJK, `→`, and `−` render as `?` unless you call
    `FontFamily.Register("Name", "file.ttf")` and use `.FontFamily("Name")`.
    Only TrueType-outline `.ttf` files work, not CFF `.otf` or `.ttc`.
