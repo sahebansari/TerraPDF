@@ -874,7 +874,8 @@ happened to fall inside a spanned pair.
 - CI workflow (GitHub Actions): build, test, coverage.
 - Publish workflow (GitHub Actions): NuGet + symbols on release tag.
 
-[Unreleased]: https://github.com/sahebansari/TerraPDF/compare/v2.4.3...HEAD
+[Unreleased]: https://github.com/sahebansari/TerraPDF/compare/v2.5.0...HEAD
+[2.5.0]: https://github.com/sahebansari/TerraPDF/compare/v2.4.3...v2.5.0
 [2.4.3]: https://github.com/sahebansari/TerraPDF/compare/v2.4.2...v2.4.3
 [2.4.2]: https://github.com/sahebansari/TerraPDF/compare/v2.4.1...v2.4.2
 [2.4.1]: https://github.com/sahebansari/TerraPDF/compare/v2.4.0...v2.4.1
