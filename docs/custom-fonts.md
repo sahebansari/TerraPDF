@@ -5,7 +5,8 @@ Courier), rendered via `WinAnsiEncoding` — this covers Western European
 languages but not brand typefaces, and not scripts outside Windows-1252
 (Cyrillic, Greek, and beyond). `FontFamily.Register` embeds a real TrueType
 font so you can use any typeface, with full Unicode text support wherever
-that font has glyphs.
+that font has glyphs. Devanagari and Telugu text is shaped automatically (see
+[Limitations](#known-limitations)); samples 15 and 17 show Devanagari, and samples 20 and 21 show Telugu.
 
 No external packages are required. Font parsing, embedding, and CID-keyed
 text encoding are implemented entirely in `System`-namespace code.
