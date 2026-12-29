@@ -11,7 +11,7 @@ namespace TerraPDF.Drawing;
 /// (which is applied per object afterwards), and compression is deterministic, so a cached
 /// entry yields exactly the bytes a fresh conversion would.
 /// <para>
-/// RGB and palette PNGs are cached too, in their original compressed form: their data is
+/// Grayscale, RGB and palette PNGs are cached too, in their original compressed form: their data is
 /// checked once (see <see cref="PngDecoder.TryReadPassthrough"/>) and not per document.
 /// </para>
 /// <para>
@@ -28,10 +28,12 @@ internal static class EncodedImageCache
     /// A PNG converted for embedding: compressed RGB samples and, when transparent, compressed
     /// alpha. When <paramref name="IsPngPredicted"/> is set, <paramref name="CompressedRgb"/> is
     /// instead the PNG's own zlib stream, still carrying its row filters (<c>/Predictor 15</c>),
-    /// with the lookup table in <paramref name="Palette"/> for an indexed PNG.
+    /// with <paramref name="BitDepth"/> bits per sample, and the lookup table in
+    /// <paramref name="Palette"/> for an indexed PNG or <paramref name="IsGray"/> set for a
+    /// grayscale one.
     /// </summary>
     internal sealed record Entry(byte[] CompressedRgb, byte[]? CompressedAlpha,
-        bool IsPngPredicted = false, byte[]? Palette = null)
+        bool IsPngPredicted = false, byte[]? Palette = null, int BitDepth = 8, bool IsGray = false)
     {
         internal long Size => CompressedRgb.Length + (CompressedAlpha?.Length ?? 0) + (Palette?.Length ?? 0);
     }

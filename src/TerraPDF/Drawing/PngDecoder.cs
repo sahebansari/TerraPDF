@@ -5,8 +5,9 @@ namespace TerraPDF.Drawing;
 /// <summary>
 /// Minimal pure-C# PNG decoder that produces flat 24-bit RGB pixel data plus an
 /// optional alpha channel.
-/// Supports color types 2 (RGB), 4 (grayscale+alpha), 6 (RGBA), and 3 (indexed/palette),
-/// all at bit depth 8. Interlaced PNGs are not supported.
+/// Supports color types 2 (RGB), 4 (grayscale+alpha) and 6 (RGBA) at bit depth 8, and
+/// 0 (grayscale) and 3 (indexed/palette) at bit depths 1, 2, 4 and 8.
+/// Interlaced PNGs are not supported.
 /// Alpha is extracted from colour types 4 and 6; indexed transparency (tRNS)
 /// is not supported and decodes as opaque.
 /// </summary>
@@ -31,7 +32,7 @@ internal static class PngDecoder
         if (png.Length < 8 || !png.AsSpan(0, 8).SequenceEqual(Signature))
             throw new InvalidDataException("Stream does not begin with a valid PNG signature.");
 
-        int imgWidth = 0, imgHeight = 0, colorType = 0;
+        int imgWidth = 0, imgHeight = 0, colorType = 0, bitDepth = 8;
         byte[]? palette = null;
         var idat = new List<(int Offset, int Length)>();
 
@@ -49,8 +50,9 @@ internal static class PngDecoder
             {
                 imgWidth  = ReadBigEndianInt32(png, data);
                 imgHeight = ReadBigEndianInt32(png, data + 4);
+                bitDepth  = png[data + 8];
                 colorType = png[data + 9];
-                ValidateHeader(imgWidth, imgHeight, bitDepth: png[data + 8], colorType, interlace: png[data + 12]);
+                ValidateHeader(imgWidth, imgHeight, bitDepth, colorType, interlace: png[data + 12]);
             }
             else if (type.SequenceEqual("PLTE"u8))
             {
@@ -73,7 +75,7 @@ internal static class PngDecoder
         height = imgHeight;
 
         int srcBpp = BytesPerPixel(colorType);
-        int stride = imgWidth * srcBpp + 1; // +1 for the filter-type byte at the start of each row
+        int stride = (int)Stride(imgWidth, colorType, bitDepth);
 
         // Decompress: the IDAT chunks together form one zlib stream (2-byte header +
         // deflate data + 4-byte Adler32), read straight into a buffer of the exact size.
@@ -85,15 +87,25 @@ internal static class PngDecoder
         }
 
         Unfilter(raw, stride, imgHeight, srcBpp);
-        return ToRgb(raw, stride, imgWidth, imgHeight, colorType, palette, out alpha);
+        return ToRgb(raw, stride, imgWidth, imgHeight, colorType, bitDepth, palette, out alpha);
     }
 
+    /// <summary>
+    /// Bytes per row in the decompressed data, including the filter-type byte at its start.
+    /// Below 8 bits several pixels share a byte, and the last byte may hold padding bits.
+    /// </summary>
+    private static long Stride(int width, int colorType, int bitDepth) =>
+        ((long)width * BytesPerPixel(colorType) * bitDepth + 7) / 8 + 1;
+
+    // Whole bytes per pixel, which is also the distance the row filters look back
+    // (1 for packed samples below 8 bits).
     private static int BytesPerPixel(int colorType) => colorType switch
     {
         2 => 3,   // RGB
         4 => 2,   // grayscale + alpha
         6 => 4,   // RGBA
-        3 => 1,   // indexed (1 byte palette index)
+        0 => 1,   // grayscale level
+        3 => 1,   // palette index
         _ => 3,
     };
 
@@ -121,12 +133,12 @@ internal static class PngDecoder
     }
 
     /// <summary>
-    /// The still-compressed pixel data of an RGB (colour type 2) or indexed (type 3) PNG,
+    /// The still-compressed pixel data of a grayscale (colour type 0), RGB (2) or indexed (3) PNG,
     /// which a PDF viewer can decode itself: the concatenated IDAT chunks form one zlib
     /// stream whose rows carry PNG filter bytes, i.e. exactly what <c>/FlateDecode</c> with
     /// <c>/DecodeParms &lt;&lt; /Predictor 15 … &gt;&gt;</c> expects.
     /// </summary>
-    internal sealed record Passthrough(int Width, int Height, int ColorType, byte[]? Palette, byte[] ZlibData);
+    internal sealed record Passthrough(int Width, int Height, int ColorType, int BitDepth, byte[]? Palette, byte[] ZlibData);
 
     /// <summary>
     /// Extracts the compressed image data for embedding without decoding, or returns
@@ -139,8 +151,9 @@ internal static class PngDecoder
     internal static Passthrough? TryReadPassthrough(byte[] png)
     {
         var (width, height) = ReadHeader(png);
+        int bitDepth = png[16 + 8];
         int colorType = png[16 + 9];
-        if (colorType != 2 && colorType != 3) return null;
+        if (colorType is not (0 or 2 or 3)) return null;
 
         byte[]? palette = null;
         var idat = new List<(int Offset, int Length)>();
@@ -161,12 +174,12 @@ internal static class PngDecoder
         }
 
         if (idat.Count == 0) return null;
-        if (colorType == 3 && (palette is null || palette.Length == 0 || palette.Length % 3 != 0 || palette.Length > 256 * 3))
+        if (colorType == 3 && (palette is null || palette.Length == 0 || palette.Length % 3 != 0 || palette.Length > (1 << bitDepth) * 3))
             return null;
 
         // The viewer is trusted with the data only once it is known to inflate to the full
         // image with valid row filters; anything else goes through Decode, which reports it.
-        long stride = (long)width * BytesPerPixel(colorType) + 1;
+        long stride = Stride(width, colorType, bitDepth);
         if (!InflatesToImage(png, idat, stride, height))
             return null;
 
@@ -177,7 +190,7 @@ internal static class PngDecoder
             Buffer.BlockCopy(png, offset, zlib, at, length);
             at += length;
         }
-        return new Passthrough(width, height, colorType, palette, zlib);
+        return new Passthrough(width, height, colorType, bitDepth, palette, zlib);
     }
 
     /// <summary>
@@ -220,12 +233,13 @@ internal static class PngDecoder
         // are tolerated: layout skips them.)
         if (width < 0 || height < 0)
             throw new InvalidDataException($"PNG dimensions {width}x{height} are invalid.");
-        if (bitDepth != 8)
+        if (colorType is not (0 or 2 or 3 or 4 or 6))
             throw new NotSupportedException(
-                $"PNG bit depth {bitDepth} is not supported; only 8-bit PNGs are accepted.");
-        if (colorType != 2 && colorType != 3 && colorType != 4 && colorType != 6)
+                $"PNG color type {colorType} is not supported; use grayscale (0), RGB (2), indexed (3), grayscale+alpha (4), or RGBA (6).");
+        if (bitDepth != 8 && !(colorType is 0 or 3 && bitDepth is 1 or 2 or 4))
             throw new NotSupportedException(
-                $"PNG color type {colorType} is not supported; use RGB (2), grayscale+alpha (4), RGBA (6), or indexed (3).");
+                $"PNG bit depth {bitDepth} is not supported for color type {colorType}; " +
+                "use 8 bits per channel, or 1, 2 or 4 bits for grayscale and indexed PNGs.");
         if (interlace != 0)
             throw new NotSupportedException("Interlaced PNGs are not supported.");
     }
@@ -257,7 +271,7 @@ internal static class PngDecoder
     /// alpha plane, allocated only when at least one pixel is not fully opaque.
     /// </summary>
     private static byte[] ToRgb(byte[] raw, int stride, int width, int height, int colorType,
-        byte[]? palette, out byte[]? alpha)
+        int bitDepth, byte[]? palette, out byte[]? alpha)
     {
         bool hasAlpha = colorType == 4 || colorType == 6;
         int srcBpp = BytesPerPixel(colorType);
@@ -285,6 +299,17 @@ internal static class PngDecoder
             var row = raw.AsSpan(y * stride + 1, stride - 1);
             switch (colorType)
             {
+                case 0: // Grayscale - scale the level to 0-255
+                    int maxLevel = (1 << bitDepth) - 1;
+                    for (int x = 0; x < width; x++)
+                    {
+                        byte level = (byte)(ReadSample(row, x, bitDepth) * 255 / maxLevel);
+                        rgb[dst++] = level;
+                        rgb[dst++] = level;
+                        rgb[dst++] = level;
+                    }
+                    break;
+
                 case 2: // RGB - copy directly
                     row.CopyTo(rgb.AsSpan(dst));
                     dst += row.Length;
@@ -314,7 +339,7 @@ internal static class PngDecoder
                 case 3: // Indexed - look up colour in palette
                     for (int x = 0; x < width; x++)
                     {
-                        int pi = row[x] * 3;
+                        int pi = ReadSample(row, x, bitDepth) * 3;
                         rgb[dst++] = palette![pi];
                         rgb[dst++] = palette![pi + 1];
                         rgb[dst++] = palette![pi + 2];
@@ -325,6 +350,15 @@ internal static class PngDecoder
 
         alpha = alphaBytes;
         return rgb;
+    }
+
+    // Reads the x-th single-channel sample of a row; packed samples start at the high bits
+    private static int ReadSample(ReadOnlySpan<byte> row, int x, int bitDepth)
+    {
+        if (bitDepth == 8) return row[x];
+        int perByte = 8 / bitDepth;
+        int shift = 8 - bitDepth - x % perByte * bitDepth;
+        return (row[x / perByte] >> shift) & ((1 << bitDepth) - 1);
     }
 
     private static void ApplyInverseFilter(Span<byte> row, ReadOnlySpan<byte> prev, byte filter, int bpp)
