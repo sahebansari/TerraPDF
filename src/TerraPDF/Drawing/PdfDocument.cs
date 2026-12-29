@@ -167,6 +167,11 @@ internal sealed class PdfDocument
                         colorSpace = $"[/Indexed /DeviceRGB {palette.Length / 3 - 1} {paletteId} 0 R]";
                         colors = 1;
                     }
+                    else if (encoded.IsGray)
+                    {
+                        colorSpace = "/DeviceGray";
+                        colors = 1;
+                    }
 
                     int rawId = nextId++;
                     imgMap[alias] = rawId;
@@ -177,9 +182,9 @@ internal sealed class PdfDocument
                     string rawDict =
                         $"<< /Type /XObject /Subtype /Image " +
                         $"/Width {img.Width} /Height {img.Height} " +
-                        $"/ColorSpace {colorSpace} /BitsPerComponent 8 " +
+                        $"/ColorSpace {colorSpace} /BitsPerComponent {encoded.BitDepth} " +
                         $"/Filter /FlateDecode " +
-                        $"/DecodeParms << /Predictor 15 /Colors {colors} /BitsPerComponent 8 /Columns {img.Width} >> " +
+                        $"/DecodeParms << /Predictor 15 /Colors {colors} /BitsPerComponent {encoded.BitDepth} /Columns {img.Width} >> " +
                         $"/Length {rawData.Length} >>";
                     binaryObjects.Add((rawId, rawDict, rawData));
                     continue;
@@ -622,14 +627,15 @@ internal sealed class PdfDocument
             return ms.ToArray();
         }
 
-        // Converts a PNG for embedding. RGB and palette PNGs whose data checks out keep
+        // Converts a PNG for embedding. Grayscale, RGB and palette PNGs whose data checks out keep
         // their compressed data as is; others (alpha channel, or malformed data, which
         // the decoder then reports) are decoded, and their colour and alpha planes
         // compressed into the streams embedded as the image and its /SMask.
         private static EncodedImageCache.Entry ConvertPng(ImageSource image)
         {
             if (PngDecoder.TryReadPassthrough(image.Data) is { } passthrough)
-                return new EncodedImageCache.Entry(passthrough.ZlibData, null, IsPngPredicted: true, passthrough.Palette);
+                return new EncodedImageCache.Entry(passthrough.ZlibData, null, IsPngPredicted: true, passthrough.Palette,
+                    passthrough.BitDepth, IsGray: passthrough.ColorType == 0);
 
             byte[] rgb = image.DecodePng(out byte[]? alpha);
             return new EncodedImageCache.Entry(Compress(rgb), alpha is null ? null : Compress(alpha));

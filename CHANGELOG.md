@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Grayscale PNGs without an alpha channel (1, 2, 4 or 8 bits per pixel).
+
+### Fixed
+- **PNGs with fewer than 8 bits per pixel can now be embedded.** Indexed PNGs
+  with 1, 2 or 4 bits per pixel, common for barcodes and optimised logos, were
+  rejected with a `NotSupportedException`. They are embedded at their original
+  bit depth, without being decoded. Output for PNGs that already worked is
+  unchanged.
+
 ---
 
 ## [2.5.1] - 2026-12-16
